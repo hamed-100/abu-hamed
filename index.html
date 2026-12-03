@@ -772,8 +772,20 @@ thmApply();
       <div class="g2"><div><input id="plBulk" inputmode="decimal" placeholder="مثلًا 5"></div><div><select id="plBulkU"><option value="p">نسبة %</option><option value="c">مبلغ ج</option></select></div></div>
       <div class="btns"><button class="alt" id="plUp" type="button">⬆ زوّد</button><button class="alt" id="plDn" type="button">⬇ نقّص</button></div>
     </div>
+    <div style="border:1px dashed var(--line);border-radius:10px;padding:8px;margin:10px 0">
+      <b style="font-size:14px">⚙ إضافات (شغّل اللي تحتاجه)</b>
+      <label class="opt"><input type="checkbox" id="plO1"> اقترح سعر القايمة جوه الفاتورة (زرار تدوس عليه)</label>
+      <label class="opt"><input type="checkbox" id="plO2"> اعرض 🔺🔻 والسعر القديم لما سعر يتغير (لمدة 3 أيام)</label>
+      <label class="opt"><input type="checkbox" id="plO3"> قايمتين: قطاعي وجملة (تحدد لكل زبون)</label>
+      <label class="opt"><input type="checkbox" id="plO4"> أسعار خاصة لزباين معينين</label>
+      <label class="opt"><input type="checkbox" id="plO5"> ابعت القايمة صورة على تليجرام كل يوم بعد الساعة <input id="plTgH" type="number" min="0" max="23" style="width:64px;display:inline-block"></label>
+      <div class="btns"><button class="alt" id="plTgNow" type="button">✈️ ابعتها لتليجرام دلوقتي</button></div>
+    </div>
     <div style="font-weight:700;margin:12px 0 4px">شكل الرسالة</div>
     <div id="plPrev" style="white-space:pre-wrap;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;line-height:1.7"></div>
+    <div style="font-weight:700;margin:12px 0 4px">حجم الخط في الصورة: <b id="plFsV"></b></div>
+    <div class="btns" style="align-items:center"><button class="alt" id="plFsM" type="button">A−</button><input id="plFs" type="range" min="12" max="36" step="1" style="flex:3;min-width:0"><button class="alt" id="plFsP" type="button">A+</button><button class="alt" id="plFsD" type="button">الافتراضي</button></div>
+    <div id="plIm"></div>
     <div class="btns"><button class="alt" id="plCopy" type="button">📋 انسخ</button><button class="alt" id="plShare" type="button">📤 شارك (قروب/بث)</button><button class="alt" id="plImg" type="button">🖼 صورة</button></div>
     <div style="font-weight:700;margin:14px 0 4px">تبعتها لمين؟ <span id="plCnt" class="mute"></span></div>
     <input id="plQ" placeholder="ابحث عن زبون...">
@@ -942,7 +954,7 @@ thmApply();
     <label class="opt"><input type="checkbox" id="whWdOn"> إظهار أمتار الخشب (زان/سويد) في السجل</label>
     <label style="margin-top:6px">أنواع خشب تتحسب لوحدها (مثال: زان). باقي الأصناف بتتحسب سويد</label>
     <textarea id="woodsT" rows="2" style="direction:rtl;text-align:right;font-size:14px"></textarea></div>
-  <div class="card sgh"><b>رقم النسخة</b><div id="appVer" style="margin-top:4px;font-size:14px">الإصدار 1.0.102 · تحديث 24 نوفمبر 2026 · خانة «تكعيب الإذن» ظاهرة قبل الحفظ</div></div>
+  <div class="card sgh"><b>رقم النسخة</b><div id="appVer" style="margin-top:4px;font-size:14px">الإصدار 1.0.105 · تحديث 24 نوفمبر 2026 · خانة «تكعيب الإذن» ظاهرة قبل الحفظ</div></div>
 </section>
 
 <div id="calcModal" class="calc-modal hide">
@@ -1009,9 +1021,9 @@ let _errTg=0;
 function errTxt(l){return l.map(x=>new Date(x.t).toLocaleString('ar-EG')+' · '+x.m+(x.s?' · '+x.s:'')+(x.n>1?' (×'+x.n+')':'')).join('\n')||'مفيش أخطاء متسجلة ✓'}
 function errUI(){try{const b=document.getElementById('errBox');if(b&&!b.classList.contains('hide'))b.textContent=errTxt(errGet().slice(-15).reverse())}catch(e){}}
 function errAdd(m,src){let msg='';try{msg=String(m||'').slice(0,300);if(!msg||msg==='Script error.'||/ResizeObserver/.test(msg))return;
-  const l=errGet(),last=l[l.length-1];if(last&&last.m===msg&&Date.now()-last.t<6e4){last.n=(last.n||1)+1}else l.push({t:Date.now(),m:msg,s:String(src||'').slice(0,80),v:'1.0.102'});
+  const l=errGet(),last=l[l.length-1];if(last&&last.m===msg&&Date.now()-last.t<6e4){last.n=(last.n||1)+1}else l.push({t:Date.now(),m:msg,s:String(src||'').slice(0,80),v:'1.0.105'});
   while(l.length>40)l.shift();localStorage.setItem(ERRK,JSON.stringify(l));errUI()}catch(e){return}
-  try{if(pget('errTg',false)&&tgOk()&&Date.now()-_errTg>6e5){_errTg=Date.now();tgText('⚠ خطأ في البرنامج (1.0.102)\n'+msg+(src?'\n'+src:''),'rep').catch(()=>{})}}catch(e){}}
+  try{if(pget('errTg',false)&&tgOk()&&Date.now()-_errTg>6e5){_errTg=Date.now();tgText('⚠ خطأ في البرنامج (1.0.105)\n'+msg+(src?'\n'+src:''),'rep').catch(()=>{})}}catch(e){}}
 window.addEventListener('error',e=>errAdd(e.message,((e.filename||'').split('/').pop()||'')+(e.lineno?':'+e.lineno:'')));
 window.addEventListener('unhandledrejection',e=>errAdd('Promise: '+((e.reason&&e.reason.message)||e.reason),''));
 setTimeout(()=>{const g=i=>document.getElementById(i);
@@ -1079,6 +1091,17 @@ function payNet(raw,pfp,mt){if(mt==='w'){const wf=vfFee(raw,vfVal());return{wf,p
 function payPrevTxt(raw,pfp,mt){if(!(raw>0))return '';const n=payNet(raw,pfp,mt);return n.pfv>0?(mt==='w'?'رسوم السحب ':'خصم ')+f(n.pfv)+' · صافي في الحساب '+f(n.amt):''}
 function makePay(c,raw,pfp,mt,why){const n=payNet(raw,pfp,mt),pmx={c:0,w:0,i:0};let pm='';if(mt==='w'){pm='vf';pmx.w=raw}else if(mt==='i'){pm='ip';pmx.i=raw}else pmx.c=raw;
   const prev=balOf(c);return{id:uid(),code:nextCode(),type:'pay',cid:c.id,cname:c.name,phone:c.phone,ts:Date.now(),amount:n.amt,amtRaw:raw,pf:mt==='w'?0:pfp,pfv:n.pfv,pfWhy:mt==='w'?'سحب فودافون كاش':(why||''),pm,pmx,vfp:mt==='w'?vfVal():0,vfm:mt==='w'?vfMode():'',prev,rest:rd2(prev-n.amt)}}
+/* دفعة بأكتر من طريقة في سجل واحد: كاش + فودافون كاش + انستاباي */
+function makePaySplit(c,cash,wal,ins,pfp,why){const v=vfVal(),wf=vfFee(wal,v),raw=rd2(cash+wal+ins),pfv=RN(wf+(cash+ins)*pfp/100),amt=RN(raw-pfv),prev=balOf(c);
+  return{id:uid(),code:nextCode(),type:'pay',cid:c.id,cname:c.name,phone:c.phone,ts:Date.now(),amount:amt,amtRaw:raw,pf:pfp,pfv,pfWhy:wal>0?'سحب فودافون كاش':(why||''),pm:wal>0?'vf':ins>0?'ip':'',pmx:{c:cash,w:wal,i:ins},vfp:wal>0?v:0,vfm:wal>0?vfMode():'',prev,rest:rd2(prev-amt)}}
+function payPrevSplit(cash,wal,ins,pfp,bal){const raw=rd2(cash+wal+ins);if(!(raw>0))return'';const v=vfVal(),wf=vfFee(wal,v),pfv=RN(wf+(cash+ins)*pfp/100),amt=RN(raw-pfv);
+  return'مدفوع '+f(raw)+(pfv>0?' · '+(wal>0?'رسوم/خصم ':'خصم ')+f(pfv):'')+' · صافي في الحساب '+f(amt)+(bal==null?'':' · هيفضل '+f(rd2(bal-amt)))}
+/* زرار "الباقي" لخانة من التلات خانات */
+function payRestOf(k,bal,cash,wal,ins){const v=vfVal();
+  if(k==='c')return Math.max(0,rd2(bal-(wal-vfFee(wal,v))-ins));
+  if(k==='i')return Math.max(0,rd2(bal-cash-(wal-vfFee(wal,v))));
+  return vfGross(Math.max(0,rd2(bal-cash-ins)),v)}
+
 const plab=r=>r.ret?'مرتجع':r.dep?'عربون':r.chq?'شيك':r.refund?'رد عربون':'دفعة';
 const plbl=r=>r.type==='pay'?(plab(r)):'#'+r.no,pval=r=>r.type==='pay'?(r.ret?'-'+f(r.amount):'-'):f(val(r));
 let _lcM=null,_lcA=null,_lcN=-1,_lcV=0,_lcV0=-1;
@@ -1565,7 +1588,7 @@ async function tgCall(m,body){const {t}=tgCfg();if(!t)throw new Error('مفيش 
   if(!j.ok)throw new Error((j.error_code?j.error_code+': ':'')+(j.description||'فشل الإرسال'));return j.result}
 function tgFd(o,th){const fd=new FormData();fd.append('chat_id',tgCfg().c);if(th)fd.append('message_thread_id',th);for(const k in o){if(o[k]==null)continue;if(Array.isArray(o[k]))fd.append(k,o[k][0],o[k][1]);else fd.append(k,o[k])}return fd}
 /* ===== خانات (Topics) في جروب تليجرام: كل نوع رسايل في خانة لوحده ===== */
-const TG_TOP={inv:'🧾 الفواتير',debt:'📒 المديونين',close:'🔒 الإقفال',stock:'🏭 المخزن',rep:'📊 التقارير',bk:'📦 النسخ الاحتياطي'};
+const TG_TOP={inv:'🧾 الفواتير',pr:'💲 الأسعار',debt:'📒 المديونين',close:'🔒 الإقفال',stock:'🏭 المخزن',rep:'📊 التقارير',bk:'📦 النسخ الاحتياطي'};
 const tgTopFor=t=>/مديون|كشف|حساب/.test(t)?'debt':/مخزن|جرد/.test(t)?'stock':/إقفال|اقفال/.test(t)?'close':/فاتور|دفع/.test(t)?'inv':'rep';
 const tgTpGet=()=>{try{return JSON.parse(localStorage.getItem('tgTopics')||'{}')||{}}catch(e){return{}}};
 const tgTpSet=o=>{try{localStorage.setItem('tgTopics',JSON.stringify(o))}catch(e){}};
@@ -1889,7 +1912,7 @@ $('ivBody').addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.
 $('ivBody').addEventListener('change',e=>{const t=e.target;if(t.dataset&&(t.dataset.iv==='stampC'||t.dataset.iv==='stampL1'||t.dataset.iv==='stampL2'))ivStGal()});
 
 function sheet(o){
-  const V=IV(),fs=+V.fs||15,W=+V.w||700,P=20,IW=W-2*P,LH=Math.round(fs*1.47),F='Tahoma, Arial, "Noto Naskh Arabic", sans-serif',mc=document.createElement('canvas').getContext('2d');
+  const V=Object.assign({},IV(),o.ov||{}),fs=+V.fs||15,W=+V.w||700,P=20,IW=W-2*P,LH=Math.round(fs*1.47),F='Tahoma, Arial, "Noto Naskh Arabic", sans-serif',mc=document.createElement('canvas').getContext('2d');
   const BD=fs+'px '+F,RH=Math.round(fs*2);
   const wrap=(t,w,font)=>{mc.font=font;mc.direction='rtl';const out=[];let cur='';for(const wd of String(t==null?'':t).split(/\s+/)){const tr=cur?cur+' '+wd:wd;if(!cur||mc.measureText(tr).width<=w)cur=tr;else{out.push(cur);cur=wd}}out.push(cur);return out};
   const paint=x=>{let y=10;x.direction='rtl';x.textBaseline='middle';
@@ -1990,7 +2013,7 @@ function sheet(o){
       if(+V.showDate)T(o.date,P,y+10,'left','13px '+F,'#555');y+=Math.max(24,(+V.shs)+6);
       if(showWaH){waL.forEach((t,i)=>drawWa(W-P,y+RW*i+RW/2-2,t));y+=RW*waL.length+4}}
     if(!nameDone){T(o.title||((V.ttl?V.ttl+' ':'')+o.name),W/2,y+13,'center','bold '+V.ts+'px '+F);y+=(+V.ts)+6}
-    if(o.sub){T(o.sub,W/2,y+7,'center','14px '+F,'#555');y+=22}
+    if(o.sub){T(o.sub,W/2,y+7,'center',Math.round(fs*.93)+'px '+F,'#555');y+=22}
     (o.meta||[]).forEach(s=>{T(s,W-P,y+10,'right',BD);y+=LH+2});y+=4;
     (o.tables||[]).forEach(tb=>{
       if(tb.title){T(tb.title,W-P,y+10,'right','bold '+BD);y+=LH+2}
@@ -2153,9 +2176,9 @@ function drawDet(){const c=getC(selC),l=rowsOf(c);
    <div class="g2"><div><label>العنوان</label><input data-f="addr" value="${esc(c.addr||'')}"></div><div><label>ملاحظات</label><input data-f="note" value="${esc(c.note||'')}"></div></div><div class="g2"><div><label>✈️ يوزر تليجرام (اختياري)</label><input data-f="tg" value="${esc(c.tg||'')}" placeholder="@username"></div><div><label>&nbsp;</label><div class="mute" style="min-height:34px;display:flex;align-items:center">زر ✈️ بيفتح شاته مباشرة</div></div></div>
    <div class="g2"><div><label>🚦 حد المديونية</label><input data-f="limit" type="number" inputmode="decimal" value="${c.limit||''}" placeholder="بدون حد"></div><div><label>&nbsp;</label><div class="mute" style="min-height:34px;display:flex;align-items:center">${limTxt(c)}</div></div></div>
    <div class="g2"><div><label>📅 موعد السداد</label><input data-f="due" type="date" value="${esc(c.due||'')}"></div><div><label>&nbsp;</label>${c.due&&balOf(c)>0?'<button class="ab" data-ics="'+c.id+'" style="width:100%">📅 تقويم الموبايل</button>':''}</div></div>
-   <div class="seg s" id="payM" style="margin:0 0 6px"><button type="button" data-pmt="c" class="${payMeth==='c'?'on':''}">💵 كاش</button><button type="button" data-pmt="w" class="${payMeth==='w'?'on':''}">📱 محفظة</button><button type="button" data-pmt="i" class="${payMeth==='i'?'on':''}">🏦 انستاباي</button></div>
-   <div class="ro" style="gap:6px;margin:0"><input id="pay_in" type="number" inputmode="decimal" placeholder="مبلغ دفعة العميل" style="flex:1"><input id="pay_pf" type="number" inputmode="decimal" placeholder="خصم %" style="width:72px;flex:none"><button class="main b-green" data-pay="1" style="flex:none">تسجيل دفعة</button></div>
-   <div class="mute" id="payPrev" style="font-size:12px;min-height:16px;margin-top:4px"></div>
+   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><div><label>💵 كاش</label><input id="pay_in" type="number" inputmode="decimal" placeholder="0"></div><div><label>📱 فودافون كاش</label><input id="pay_w" type="number" inputmode="decimal" placeholder="0"></div><div><label>🏦 انستاباي</label><input id="pay_i" type="number" inputmode="decimal" placeholder="0"></div></div>
+    <div class="ro" style="gap:6px;margin:6px 0 0"><input id="pay_pf" type="number" inputmode="decimal" placeholder="خصم %" style="width:90px;flex:none"><button class="main b-green" data-pay="1" style="flex:1">تسجيل دفعة</button></div>
+    <div class="mute" id="payPrev" style="font-size:12px;min-height:16px;margin-top:4px"></div>
    <div class="addbar" style="flex-wrap:wrap;margin:4px 0 0">${preHtml()}</div>
    <div class="info" id="cdMsg" style="color:var(--danger)"></div></div>
   <div class="card"><div class="seg s">${Object.keys(PL).map(k=>`<button data-per="${k}" class="${per===k?'on':''}">${PL[k]}</button>`).join('')}</div>
@@ -2184,8 +2207,8 @@ $('t-cu').addEventListener('click',e=>{const t=e.target,d=t.dataset;
   if(d.stimg){stmtImg();return}
   if(d.delc){const c=getC(selC);if(S.reservations.some(x=>x.cid===c.id&&!x.st)||S.cheques.some(x=>x.cid===c.id&&!x.st)){$('dcMsg').textContent='العميل عنده حجز مفتوح أو شيك معلّق. اقفلهم الأول.';return}if(ledger(c).length){$('dcMsg').textContent='العميل عنده فواتير. احذفها أولاً أو سيبه.';return}
     if(!delCArm){delCArm=true;t.textContent='اضغط تأكيد حذف العميل';return}del('customers',c.id);selC=null;delCArm=false;drawCusts();return}
-  if(d.pay){const c=getC(selC),raw=nv($('pay_in').value),pfp=nv($('pay_pf').value);if(!c||raw<=0){$('cdMsg').textContent='اكتب مبلغ الدفعة';return}
-    const r=makePay(c,raw,pfp,payMeth,payWhy);payWhy='';
+  if(d.pay){const c=getC(selC),cash=nv($('pay_in').value),wal=nv($('pay_w').value),ins=nv($('pay_i').value),pfp=nv($('pay_pf').value);if(!c||!(cash+wal+ins>0)){$('cdMsg').textContent='اكتب مبلغ الدفعة (كاش أو فودافون أو انستاباي)';return}
+    const r=makePaySplit(c,cash,wal,ins,pfp,payWhy);payWhy='';
     S.invoices.push(r);put('invoices',r);drawDet();showRec(r,false,'تم تسجيل الدفعة ✓')}});
 $('t-cu').addEventListener('change',e=>{if(e.target.id==='pf'){pF=e.target.value;drawDet()}else if(e.target.id==='pt'){pT=e.target.value;drawDet()}});
 $('cuDet').addEventListener('input',e=>{const t=e.target,c=getC(selC);if(!c||!t.dataset.f)return;const k=t.dataset.f;c[k]=(k==='open'||k==='limit')?nv(t.value):t.value.trim();touch('customers',c);dl2()});
@@ -3465,21 +3488,25 @@ function cascDel(r){if(r.dep){const rs=S.reservations.find(x=>x.id===r.rsv);if(r
 function extraRefresh(){try{recRun();rsUpd();qUpd();chBanDraw();if(!$('t-pf').classList.contains('hide'))drawPf();if(!$('cashOv').classList.contains('hide')&&cashCur&&!$('cashOv').contains(document.activeElement))drawCash()}catch(e){}}
 function payBrk(a){const D=cashData(a),o=[];if(D.cash)o.push(['   💵 كاش',f(D.cash)]);if(D.wal)o.push(['   📱 محفظة',f(D.wal)]);if(D.ins)o.push(['   🏦 انستاباي',f(D.ins)]);if(D.chq)o.push(['   🧾 شيكات',f(D.chq)]);const net=S.invoices.filter(r=>r.ts>=a&&r.ts<dayEnd(a)&&!r.ret).reduce((t,r)=>t+pd(r),0),df=rd2(D.cash+D.wal+D.ins+D.chq-net);if(Math.abs(df)>=1)o.push(['   ➖ خصومات ورسوم',f(df)]);return o}
 /* دفعة من شاشة العميل: نفس طرق الدفع بتاعة الفاتورة */
-function updDetPrev(){const e=$('payPrev');if(!e)return;e.textContent=payPrevTxt(nv($('pay_in').value),nv($('pay_pf').value),payMeth);const p=$('pay_pf');if(p)p.disabled=payMeth==='w'}
+function updDetPrev(){const e=$('payPrev');if(!e)return;const c=getC(selC);e.textContent=payPrevSplit(nv($('pay_in').value),nv(($('pay_w')||{}).value),nv(($('pay_i')||{}).value),nv($('pay_pf').value),c?balOf(c):null)}
 $('cuDet').addEventListener('click',e=>{const b=e.target.closest('[data-pmt]');if(b){payMeth=b.dataset.pmt;document.querySelectorAll('#payM button').forEach(x=>x.classList.toggle('on',x===b));updDetPrev();return}if(e.target.closest('[data-pre]'))setTimeout(updDetPrev,0)});
-$('cuDet').addEventListener('input',e=>{if(e.target.id==='pay_in'||e.target.id==='pay_pf')updDetPrev()});
+$('cuDet').addEventListener('input',e=>{if(['pay_in','pay_w','pay_i','pay_pf'].includes(e.target.id))updDetPrev()});
 /* دفعة سريعة من المديونين / التحصيل */
-function qpUpd(){const raw=nv($('qpA').value),pfp=nv($('qpP').value);$('qpP').disabled=qpM==='w';$('qpPrev').textContent=payPrevTxt(raw,pfp,qpM)}
+function qpVals(){return[nv($('qpA').value),nv($('qpW').value),nv($('qpI').value),nv($('qpP').value)]}
+function qpUpd(){const[c,w,i,p]=qpVals();$('qpPrev').textContent=payPrevSplit(c,w,i,p,qpC?balOf(qpC):null)}
 function openQp(c){qpC=c;qpM='c';const b=Math.max(0,balOf(c));
-  $('qpIn').innerHTML='<div class="ro" style="color:var(--ink)"><b>💵 دفعة · '+esc(c.name)+'</b><button class="del" id="qpX" aria-label="إغلاق">×</button></div><div class="mute" style="margin:4px 0">الحساب: '+bal(c)+'</div><div class="seg s" id="qpMs"><button type="button" data-qm="c" class="on">💵 كاش</button><button type="button" data-qm="w">📱 محفظة</button><button type="button" data-qm="i">🏦 انستاباي</button></div><div class="ro" style="gap:6px;margin:6px 0"><input id="qpA" type="number" inputmode="decimal" placeholder="المبلغ" value="'+(b||'')+'" style="flex:1"><input id="qpP" type="number" inputmode="decimal" placeholder="خصم %" style="width:72px;flex:none"></div><div class="mute" id="qpPrev" style="font-size:12px;min-height:16px"></div><div class="info" id="qpMsg" style="color:var(--danger)"></div><div class="btns"><button class="main b-green" id="qpOk">تسجيل الدفعة</button></div>';
+  const fld=(ic,id,k,ph,val)=>'<label>'+ic+'</label><div class="ro" style="gap:6px;margin:0 0 6px"><input id="'+id+'" type="number" inputmode="decimal" placeholder="'+ph+'" value="'+val+'" style="flex:1"><button class="alt" type="button" data-qr="'+k+'" style="flex:none">الباقي</button></div>';
+  $('qpIn').innerHTML='<div class="ro" style="color:var(--ink)"><b>💵 دفعة · '+esc(c.name)+'</b><button class="del" id="qpX" aria-label="إغلاق">×</button></div><div class="mute" style="margin:4px 0">الحساب: '+bal(c)+'</div>'
+    +fld('💵 كاش','qpA','c','0',b||'')+fld('📱 فودافون كاش (المبلغ المحوّل)','qpW','w','0','')+fld('🏦 انستاباي','qpI','i','0','')
+    +'<div class="ro" style="gap:6px;margin:6px 0"><input id="qpP" type="number" inputmode="decimal" placeholder="خصم % (على الكاش والانستاباي)" style="flex:1"></div><div class="mute" id="qpPrev" style="font-size:12px;min-height:16px"></div><div class="info" id="qpMsg" style="color:var(--danger)"></div><div class="btns"><button class="main b-green" id="qpOk">تسجيل الدفعة</button></div>';
   qpUpd();$('qpOv').classList.remove('hide')}
 $('t-cu').addEventListener('click',e=>{const b=e.target.closest('[data-qp]');if(b){const c=getC(b.dataset.qp);if(c)openQp(c)}});
-$('qpOv').addEventListener('input',e=>{if(e.target.id==='qpA'||e.target.id==='qpP')qpUpd()});
+$('qpOv').addEventListener('input',e=>{if(['qpA','qpW','qpI','qpP'].includes(e.target.id))qpUpd()});
 $('qpOv').addEventListener('click',e=>{const t=e.target;
   if(t.closest('#qpX')||t===$('qpOv')){$('qpOv').classList.add('hide');return}
-  const m=t.closest('[data-qm]');if(m){qpM=m.dataset.qm;document.querySelectorAll('#qpMs button').forEach(x=>x.classList.toggle('on',x===m));qpUpd();return}
-  if(t.closest('#qpOk')){const raw=nv($('qpA').value),pfp=nv($('qpP').value);if(!(raw>0)){$('qpMsg').textContent='اكتب المبلغ.';return}
-    const r=makePay(qpC,raw,pfp,qpM,'');S.invoices.push(r);put('invoices',r);$('qpOv').classList.add('hide');drawCusts();drawDash();showRec(r,false,'تم تسجيل الدفعة ✓')}});
+  const rb=t.closest('[data-qr]');if(rb&&qpC){const k=rb.dataset.qr,[c,w,i]=qpVals(),v=payRestOf(k,Math.max(0,balOf(qpC)),k==='c'?0:c,k==='w'?0:w,k==='i'?0:i);$(k==='c'?'qpA':k==='w'?'qpW':'qpI').value=v||'';qpUpd();return}
+  if(t.closest('#qpOk')){const[cash,wal,ins,pfp]=qpVals();if(!(cash+wal+ins>0)){$('qpMsg').textContent='اكتب المبلغ (كاش أو فودافون أو انستاباي).';return}
+    const r=makePaySplit(qpC,cash,wal,ins,pfp,'');S.invoices.push(r);put('invoices',r);$('qpOv').classList.add('hide');drawCusts();drawDash();showRec(r,false,'تم تسجيل الدفعة ✓')}});
 
 const _di0=drawItems;drawItems=function(){_di0();drawWh()};
 const _dd0=drawDash;drawDash=function(){_dd0();try{drawWh()}catch(e){}};
@@ -3522,6 +3549,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)draftSave()
 const plMeta=()=>S.prices.find(x=>x.id==='plmeta')||{id:'plmeta',meta:1,title:'أسعار اليوم',note:'',greet:1};
 const plItems=()=>S.prices.filter(x=>!x.meta).sort((a,b)=>(a.ord||0)-(b.ord||0));
 const plLive=()=>plItems().filter(x=>x.name&&!x.hide);
+const plOn=(k,d)=>pget(k,d);
+const plHour=k=>{const v=parseInt(lsv(k,'9'),10);return isNaN(v)?9:Math.min(23,Math.max(0,v))};
 function plSaveMeta(p){const m=plMeta();Object.assign(m,p);if(!S.prices.includes(m))S.prices.push(m);put('prices',m)}
 function plToday(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function plSentGet(){try{const o=JSON.parse(localStorage.getItem('plSent')||'{}');return o.d===plToday()?(o.ids||[]):[]}catch(e){return[]}}
@@ -3530,39 +3559,84 @@ const plHasPh=c=>!!waNum(c.phone||'');
 const plRecips=()=>S.customers.filter(c=>c.pl&&plHasPh(c));
 const plNum=v=>nv(a2e(String(v||'')).replace(/,/g,''));
 function plDateTxt(){try{return new Date().toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'})}catch(e){return new Date().toLocaleDateString()}}
-function plText(c){const m=plMeta();
-  let t=(c&&m.greet!==0?'أهلاً '+c.name+' 👋\n\n':'')+'💲 *'+(m.title||'أسعار اليوم')+'*\n'+shopN()+'\n📅 '+plDateTxt()+'\n\n';
-  plLive().forEach(x=>{t+='• '+x.name+' : *'+f(x.price)+'* ج'+(x.unit?' / '+x.unit:'')+(x.note?' ('+x.note+')':'')+'\n'});
+/* السعر اللي الزبون ده يشوفه: خاص ← جملة ← عادي */
+function plPriceFor(x,c){if(c&&plOn('plO4',false)&&c.plx&&+c.plx[x.id]>0)return+c.plx[x.id];if(c&&plOn('plO3',false)&&+c.plg===2&&+x.price2>0)return+x.price2;return+x.price}
+function plArrow(x,pr,em){if(!plOn('plO2',true)||!(+x.prev>0)||!x.chg||Date.now()-x.chg>3*864e5||pr!==+x.price||+x.price===+x.prev)return'';
+  return(x.price>x.prev?(em?' 🔺':' ▲'):(em?' 🔻':' ▼'))+' (كان '+f(x.prev)+')'}
+function plText(c){const m=plMeta(),w=plOn('plO3',false)&&c&&+c.plg===2;
+  let t=(c&&m.greet!==0?'أهلاً '+c.name+' 👋\n\n':'')+'💲 *'+(m.title||'أسعار اليوم')+(w?' — جملة':'')+'*\n'+shopN()+'\n📅 '+plDateTxt()+'\n\n';
+  plLive().forEach(x=>{const pr=plPriceFor(x,c);t+='• '+x.name+' : *'+f(pr)+'* ج'+(x.unit?' / '+x.unit:'')+plArrow(x,pr,true)+(x.note?' ('+x.note+')':'')+'\n'});
   if(m.note)t+='\n'+m.note;return t.trim()}
 function plSub(){const n=plLive().length,sel=plRecips(),sent=plSentGet();return n?n+' صنف · '+sel.filter(c=>sent.includes(c.id)).length+'/'+sel.length+' اتبعتلهم النهارده':'ضيف أصنافك'}
+let _plFsT=null;
+const plFsDef=()=>+IV().fs||15;
+const plFs=()=>{if(_plFsT)return _plFsT;const v=+plMeta().fs;return v>=10&&v<=40?v:plFsDef()};
+function plSheet(){const m=plMeta(),fs=plFs(),base=plFsDef(),ts=Math.round((+IV().ts||22)*fs/base),w=plOn('plO3',false);window._baseCv=null;
+  const tb=w?{th:['الصنف','قطاعي','جملة'],w:[.46,.27,.27],rows:plLive().map(x=>[x.name+(x.note?' ('+x.note+')':''),f(x.price)+plArrow(x,+x.price,false),f(+x.price2>0?x.price2:x.price)])}
+    :{th:['الصنف','السعر'],w:[.62,.38],rows:plLive().map(x=>[x.name+(x.note?' ('+x.note+')':''),f(x.price)+' ج'+(x.unit?' / '+x.unit:'')+plArrow(x,+x.price,false)])};
+  return sheet({ov:{fs,ts},title:m.title||'أسعار اليوم',name:'',sub:plDateTxt()+(m.note?' · '+m.note:''),date:stamp(Date.now()),tables:[tb]})}
+function plImgPrev(){const box=$('plIm');if(!box)return;box.textContent='';if(!plLive().length)return;
+  try{const cv=plSheet();cv.style.cssText='width:100%;border-radius:6px;border:1px solid var(--line);display:block;margin-top:6px';box.appendChild(cv)}catch(e){}}
+function plFsUI(){const v=plFs();$('plFs').value=v;$('plFsV').textContent=v+(+plMeta().fs?'':' (الافتراضي)')}
 function plMsg(t){const e=$('plMsg');if(e)e.textContent=t||''}
-function plPrev(){const m=plMeta(),e=$('plPrev');if(!e)return;e.textContent=plLive().length?plText(m.greet!==0?{name:'(اسم الزبون)'}:null):'ضيف أصناف عشان تشوف شكل الرسالة.'}
-function plDrawItems(){const its=plItems();
+function plPrev(){const m=plMeta(),e=$('plPrev');if(!e)return;try{plImgPrev()}catch(_){}e.textContent=plLive().length?plText(m.greet!==0?{name:'(اسم الزبون)'}:null):'ضيف أصناف عشان تشوف شكل الرسالة.'}
+function plDrawItems(){const its=plItems(),w=plOn('plO3',false);
   $('plItems').innerHTML=its.length?its.map((x,i)=>'<div data-id="'+x.id+'" style="border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px'+(x.hide?';opacity:.55':'')+'">'
     +'<input data-f="name" value="'+esc(x.name||'')+'" placeholder="اسم الصنف (مثلًا زان 600-145*44)">'
-    +'<div class="g2"><div><label>السعر</label><input data-f="price" inputmode="decimal" value="'+(x.price||'')+'" placeholder="0"></div><div><label>الوحدة</label><input data-f="unit" value="'+esc(x.unit||'')+'" placeholder="م³"></div></div>'
+    +'<div class="g2"><div><label>'+(w?'سعر القطاعي':'السعر')+'</label><input data-f="price" inputmode="decimal" value="'+(x.price||'')+'" placeholder="0"></div><div><label>الوحدة</label><input data-f="unit" value="'+esc(x.unit||'')+'" placeholder="م³"></div></div>'
+    +(w?'<label>سعر الجملة</label><input data-f="price2" inputmode="decimal" value="'+(x.price2||'')+'" placeholder="لو فاضي = نفس سعر القطاعي">':'')
     +'<input data-f="note" value="'+esc(x.note||'')+'" placeholder="ملحوظة (اختياري)">'
     +'<div class="btns" style="margin-top:6px"><button class="alt" data-a="up" type="button"'+(i?'':' disabled')+'>⬆</button><button class="alt" data-a="dn" type="button"'+(i<its.length-1?'':' disabled')+'>⬇</button><button class="alt" data-a="hide" type="button">'+(x.hide?'👁 إظهار':'🙈 إخفاء')+'</button><button class="alt" data-a="del" type="button">🗑</button></div></div>').join('')
     :'<div class="mute">لسه مفيش أصناف. دوس "صنف جديد".</div>'}
-function plDrawCust(){const q=nm(($('plQ').value||'').trim()),sent=plSentGet(),
+const plPx=new Set();
+function plDrawCust(){const q=nm(($('plQ').value||'').trim()),sent=plSentGet(),g3=plOn('plO3',false),g4=plOn('plO4',false),live=plLive(),
   l=S.customers.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'ar')).filter(c=>!q||nm(c.name).includes(q));
-  $('plCust').innerHTML=l.slice(0,150).map(c=>{const ph=plHasPh(c),s=sent.includes(c.id);
-    return '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)"><label class="opt" style="flex:1;min-width:0;margin:0"><input type="checkbox" data-c="'+c.id+'"'+(c.pl?' checked':'')+(ph?'':' disabled')+'> <span><b>'+esc(c.name)+'</b><span class="mute" style="font-size:12px"> · '+(ph?esc(c.phone):'مفيش رقم')+'</span></span></label>'
+  $('plCust').innerHTML=l.slice(0,150).map(c=>{const ph=plHasPh(c),s=sent.includes(c.id),open=g4&&plPx.has(c.id),nx=c.plx?Object.keys(c.plx).filter(k=>+c.plx[k]>0).length:0;
+    return '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--line)"><label class="opt" style="flex:1;min-width:150px;margin:0"><input type="checkbox" data-c="'+c.id+'"'+(c.pl?' checked':'')+(ph?'':' disabled')+'> <span><b>'+esc(c.name)+'</b><span class="mute" style="font-size:12px"> · '+(ph?esc(c.phone):'مفيش رقم')+'</span></span></label>'
+      +(g3?'<select data-g="'+c.id+'" style="width:auto;margin:0"><option value="1"'+(+c.plg===2?'':' selected')+'>قطاعي</option><option value="2"'+(+c.plg===2?' selected':'')+'>جملة</option></select>':'')
+      +(g4?'<button class="alt" data-px="'+c.id+'" type="button" style="margin:0">⭐ خاص'+(nx?' ('+nx+')':'')+'</button>':'')
       +(s?'<button class="alt" data-u="'+c.id+'" type="button" style="margin:0">✓ اتبعتت</button>':'')
-      +'<button class="main" data-s="'+c.id+'" type="button"'+(ph?'':' disabled')+' style="margin:0">ابعت</button></div>'}).join('')||'<div class="mute">مفيش عملاء.</div>';
+      +'<button class="main" data-s="'+c.id+'" type="button"'+(ph?'':' disabled')+' style="margin:0">ابعت</button>'
+      +(open?'<div style="flex-basis:100%;background:rgba(128,128,128,.08);border-radius:8px;padding:6px 8px">'+(live.length?live.map(x=>'<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><span style="flex:1;font-size:13px">'+esc(x.name)+' <span class="mute">(القايمة '+f(x.price)+')</span></span><input data-x="'+x.id+'" data-cx="'+c.id+'" inputmode="decimal" style="width:100px;margin:0" value="'+((c.plx&&+c.plx[x.id]>0)?c.plx[x.id]:'')+'" placeholder="سعر خاص"></div>').join(''):'<span class="mute">ضيف أصناف الأول</span>')+'</div>':'')
+      +'</div>'}).join('')||'<div class="mute">مفيش عملاء.</div>';
   const sel=plRecips();$('plCnt').textContent='('+sel.length+' محدد · اتبعت '+sel.filter(c=>sent.includes(c.id)).length+')'}
 function drawPl(){const m=plMeta();$('plTitle').value=m.title||'';$('plNote').value=m.note||'';$('plGreet').checked=m.greet!==0;
-  $('plRem').checked=pget('plRem',false);$('plRemH').value=lsv('plRemH','9');plDrawItems();plDrawCust();plPrev();plMsg('')}
+  $('plRem').checked=pget('plRem',false);$('plRemH').value=lsv('plRemH','9');
+  $('plO1').checked=plOn('plO1',true);$('plO2').checked=plOn('plO2',true);$('plO3').checked=plOn('plO3',false);$('plO4').checked=plOn('plO4',false);$('plO5').checked=plOn('plO5',false);$('plTgH').value=lsv('plTgH','9');
+  plDrawItems();plDrawCust();plPrev();plFsUI();plMsg('')}
 function plSend(id){const c=getC(id);if(!c)return;const n=waNum(c.phone||'');if(!n){alert('العميل ده ملوش رقم');return}
   if(!plLive().length){alert('ضيف أصناف وأسعار الأول');return}
   const l=plSentGet();if(!l.includes(id))l.push(id);plSentSet(l);
   const url='https://wa.me/'+n+'?text='+encodeURIComponent(plText(c));
   try{window.open(url,'_blank')||(location.href=url)}catch(e){location.href=url}
   plDrawCust();plBan()}
-function plBan(){const b=$('plBan');if(!b)return;const h=+lsv('plRemH','9')||9,sent=plSentGet(),left=plRecips().filter(c=>!sent.includes(c.id)).length;
+function plBan(){const b=$('plBan');if(!b)return;const h=plHour('plRemH'),sent=plSentGet(),left=plRecips().filter(c=>!sent.includes(c.id)).length;
   const show=pget('plRem',false)&&new Date().getHours()>=h&&left>0&&lsv('plSnz','')!==plToday()&&plLive().length>0;
   b.classList.toggle('hide',!show);if(show)$('plBanT').textContent='💲 قايمة الأسعار: فاضل '+left+' زبون ماتبعتلهمش النهارده'}
 function openPl(){const b=document.querySelector('#bnav button[data-t="st"]');if(b)b.click();setTimeout(()=>{const t=document.querySelector('#t-st .sgt[data-go="pl"]');if(t)t.click()},80)}
+/* --- اقتراح سعر القايمة جوه الفاتورة --- */
+function plMatch(d){const nmv=d.querySelector('.n').value.trim();if(!nmv)return null;const key=nm(nmv).trim();if(key.length<2)return null;
+  const g=k=>nv(d.querySelector(k)&&d.querySelector(k).value),t=g('.t'),w=g('.w'),h=g('.h'),nums=[h,Math.round(w*10),t].filter(v=>v>0).map(String);
+  const cand=plLive().filter(x=>{const n=nm(x.name);return n.includes(key)||key.includes(n)});if(!cand.length)return null;
+  const toks=x=>nm(x.name).split(/[^0-9.]+/).filter(Boolean),sized=cand.filter(x=>toks(x).length),gen=cand.filter(x=>!toks(x).length);
+  if(nums.length&&sized.length){const sc=x=>nums.filter(n=>toks(x).includes(n)).length,best=Math.max(...sized.map(sc));if(best===nums.length){const top=sized.filter(x=>sc(x)===best);if(top.length===1)return top[0]}}
+  if(!nums.length&&cand.length===1)return cand[0];
+  return gen.length===1?gen[0]:null}
+{const _rh=rowHints;rowHints=function(){_rh.apply(this,arguments);if(!plOn('plO1',true))return;
+  try{const c=S.customers.find(x=>x.name===$('cust').value.trim());
+    document.querySelectorAll('#rows .row').forEach(d=>{const h=d.querySelector('.lph');if(!h)return;const x=plMatch(d);if(!x)return;
+      const pr=plPriceFor(x,c),cur=nv(d.querySelector('.p')&&d.querySelector('.p').value);if(!(pr>0)||Math.abs(pr-cur)<1)return;
+      h.insertAdjacentHTML('beforeend','<button type="button" class="ab" data-lp="'+pr+'" style="padding:2px 8px;font-size:12px">💲 سعر القايمة '+f(pr)+'</button>');h.classList.remove('hide')})}catch(e){}}}
+/* --- تليجرام: صورة القايمة كل يوم --- */
+async function plTgSend(manual){if(!tgOk()){if(manual)plMsg('اربط تليجرام الأول من الإعدادات ← تليجرام.');return false}
+  if(!plLive().length){if(manual)plMsg('ضيف أصناف الأول.');return false}
+  try{const cv=plSheet(),bl=await new Promise(r=>cv.toBlob(r,'image/png')),m=plMeta();
+    await tgPhoto(bl,'قايمة-الأسعار.png','💲 '+(m.title||'أسعار اليوم')+' — '+plDateTxt(),'pr');
+    try{localStorage.setItem('plTgSent',plToday())}catch(e){}if(manual)plMsg('اتبعتت على تليجرام ✓');return true}
+  catch(e){if(manual)plMsg('فشل الإرسال: '+e.message);return false}}
+let _plTgBusy=false;
+async function plTgAuto(){if(_plTgBusy||!plOn('plO5',false)||!tgOk())return;const h=plHour('plTgH');
+  if(new Date().getHours()<h||lsv('plTgSent','')===plToday()||!plLive().length)return;_plTgBusy=true;try{await plTgSend(false)}finally{_plTgBusy=false}}
 $('plOpen').onclick=openPl;$('plBanGo').onclick=openPl;
 $('plBanLater').onclick=()=>{try{localStorage.setItem('plSnz',plToday())}catch(e){}plBan()};
 $('plTitle').onchange=()=>{plSaveMeta({title:$('plTitle').value.trim()});plPrev()};
@@ -3570,8 +3644,9 @@ $('plNote').onchange=()=>{plSaveMeta({note:$('plNote').value.trim()});plPrev()};
 $('plGreet').onchange=()=>{plSaveMeta({greet:$('plGreet').checked?1:0});plPrev()};
 $('plAdd').onclick=()=>{const o={id:uid(),name:'',unit:'م³',price:0,ord:plItems().reduce((a,x)=>Math.max(a,x.ord||0),0)+10};S.prices.push(o);put('prices',o);plDrawItems();
   const r=$('plItems').querySelector('[data-id="'+o.id+'"] input');if(r)r.focus();plPrev()};
-$('plItems').addEventListener('change',e=>{const t=e.target,row=t.closest('[data-id]');if(!row||!t.dataset.f)return;const x=S.prices.find(y=>y.id===row.dataset.id);if(!x)return;
-  x[t.dataset.f]=t.dataset.f==='price'?plNum(t.value):t.value.trim();put('prices',x);plPrev()});
+$('plItems').addEventListener('change',e=>{const t=e.target,row=t.closest('[data-id]');if(!row||!t.dataset.f)return;const x=S.prices.find(y=>y.id===row.dataset.id);if(!x)return;const f0=t.dataset.f;
+  if(f0==='price'||f0==='price2'){const nv0=plNum(t.value),old=+x[f0]||0;if(f0==='price'&&old>0&&nv0!==old){x.prev=old;x.chg=Date.now()}x[f0]=nv0}else x[f0]=t.value.trim();
+  put('prices',x);plPrev()});
 $('plItems').addEventListener('click',e=>{const b=e.target.closest('button[data-a]'),row=e.target.closest('[data-id]');if(!b||!row)return;const its=plItems(),i=its.findIndex(y=>y.id===row.dataset.id),x=its[i];if(!x)return;const a=b.dataset.a;
   if(a==='del'){if(confirm('تمسح "'+(x.name||'الصنف ده')+'" من القايمة؟')){del('prices',x.id);plDrawItems();plPrev()}return}
   if(a==='hide'){x.hide=x.hide?0:1;put('prices',x)}
@@ -3580,11 +3655,18 @@ $('plItems').addEventListener('click',e=>{const b=e.target.closest('button[data-
 function plBulkDo(sg){const v=plNum($('plBulk').value);if(!v){plMsg('اكتب النسبة أو المبلغ الأول.');return}const pc=$('plBulkU').value==='p',its=plItems().filter(x=>x.price>0);
   if(!its.length){plMsg('مفيش أسعار تتعدّل.');return}
   if(!confirm((sg>0?'تزوّد ':'تنقّص ')+'أسعار '+its.length+' صنف '+(pc?v+'%':v+' ج')+'؟'))return;
-  its.forEach(x=>{x.price=Math.max(0,Math.round(pc?x.price*(1+sg*v/100):x.price+sg*v));put('prices',x)});plDrawItems();plPrev();plMsg('اتعدّلت '+its.length+' صنف ✓')}
+  const adj=p=>Math.max(0,Math.round(pc?p*(1+sg*v/100):p+sg*v));
+  its.forEach(x=>{const old=x.price;x.price=adj(old);if(x.price!==old){x.prev=old;x.chg=Date.now()}if(+x.price2>0)x.price2=adj(x.price2);put('prices',x)});plDrawItems();plPrev();plMsg('اتعدّلت '+its.length+' صنف ✓')}
 $('plUp').onclick=()=>plBulkDo(1);$('plDn').onclick=()=>plBulkDo(-1);
 $('plQ').oninput=plDrawCust;
-$('plCust').addEventListener('change',e=>{const t=e.target;if(!t.dataset.c)return;const c=getC(t.dataset.c);if(!c)return;c.pl=t.checked?1:0;touch('customers',c);plDrawCust()});
-$('plCust').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s)plSend(b.dataset.s);else if(b.dataset.u){plSentSet(plSentGet().filter(i=>i!==b.dataset.u));plDrawCust();plBan()}});
+$('plCust').addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.c){const c=getC(t.dataset.c);if(!c)return;c.pl=t.checked?1:0;touch('customers',c);plDrawCust()}
+  else if(t.dataset.g){const c=getC(t.dataset.g);if(!c)return;c.plg=+t.value===2?2:1;touch('customers',c)}
+  else if(t.dataset.x){const c=getC(t.dataset.cx);if(!c)return;const v=plNum(t.value);c.plx=c.plx||{};if(v>0)c.plx[t.dataset.x]=v;else delete c.plx[t.dataset.x];touch('customers',c)}});
+$('plCust').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.s)plSend(b.dataset.s);
+  else if(b.dataset.u){plSentSet(plSentGet().filter(i=>i!==b.dataset.u));plDrawCust();plBan()}
+  else if(b.dataset.px){const id=b.dataset.px;if(plPx.has(id))plPx.delete(id);else plPx.add(id);plDrawCust()}});
 $('plAll').onclick=()=>{S.customers.forEach(c=>{if(plHasPh(c)&&!c.pl){c.pl=1;touch('customers',c)}});plDrawCust()};
 $('plNone').onclick=()=>{S.customers.forEach(c=>{if(c.pl){c.pl=0;touch('customers',c)}});plDrawCust()};
 $('plNext').onclick=()=>{if(!plRecips().length){plMsg('حدّد زباين الأول.');return}const sent=plSentGet(),n=plRecips().filter(c=>!sent.includes(c.id));
@@ -3592,14 +3674,21 @@ $('plNext').onclick=()=>{if(!plRecips().length){plMsg('حدّد زباين ال�
 $('plCopy').onclick=async()=>{try{await navigator.clipboard.writeText(plText());plMsg('اتنسخت ✓')}catch(e){plMsg('معرفتش أنسخ.')}};
 $('plShare').onclick=async()=>{const t=plText();try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(t);plMsg('الجهاز مابيدعمش المشاركة، فاتنسخت القايمة.')}catch(e){}};
-$('plImg').onclick=()=>{if(!plLive().length){plMsg('ضيف أصناف الأول.');return}const m=plMeta();window._selfNext=false;window._baseCv=null;
-  const cv=sheet({title:m.title||'أسعار اليوم',name:'',sub:plDateTxt()+(m.note?' · '+m.note:''),date:stamp(Date.now()),tables:[{th:['الصنف','السعر'],w:[.62,.38],rows:plLive().map(x=>[x.name+(x.note?' ('+x.note+')':''),f(x.price)+' ج'+(x.unit?' / '+x.unit:'')])}]});
-  showImg(cv,'قايمة-الأسعار.png','قايمة الأسعار',false,'',null)};
+$('plImg').onclick=()=>{if(!plLive().length){plMsg('ضيف أصناف الأول.');return}window._selfNext=false;
+  showImg(plSheet(),'قايمة-الأسعار.png','قايمة الأسعار',false,'',null)};
+const plFsSet=v=>{v=Math.min(36,Math.max(12,Math.round(v)));_plFsT=null;plSaveMeta({fs:v});plFsUI();plImgPrev()};
+$('plFsM').onclick=()=>plFsSet(plFs()-1);$('plFsP').onclick=()=>plFsSet(plFs()+1);
+$('plFsD').onclick=()=>{_plFsT=null;plSaveMeta({fs:0});plFsUI();plImgPrev()};
+$('plFs').oninput=()=>{_plFsT=+$('plFs').value;$('plFsV').textContent=_plFsT;clearTimeout(window._plFsTm);window._plFsTm=setTimeout(plImgPrev,120)};
+$('plFs').onchange=()=>plFsSet(+$('plFs').value);
+['plO1','plO2','plO3','plO4','plO5'].forEach(id=>{$(id).onchange=()=>{pset(id,$(id).checked);plDrawItems();plDrawCust();plPrev();try{calc()}catch(e){}}});
+$('plTgH').onchange=()=>{let h=parseInt($('plTgH').value,10);h=isNaN(h)?9:Math.min(23,Math.max(0,h));$('plTgH').value=h;try{localStorage.setItem('plTgH',String(h))}catch(e){}};
+$('plTgNow').onclick=async()=>{plMsg('بيتبعت...');await plTgSend(true)};
 $('plRem').onchange=()=>{pset('plRem',$('plRem').checked);plBan()};
-$('plRemH').onchange=()=>{let h=Math.min(23,Math.max(0,parseInt($('plRemH').value,10)||9));$('plRemH').value=h;try{localStorage.setItem('plRemH',String(h))}catch(e){}plBan()};
+$('plRemH').onchange=()=>{let h=parseInt($('plRemH').value,10);h=isNaN(h)?9:Math.min(23,Math.max(0,h));$('plRemH').value=h;try{localStorage.setItem('plRemH',String(h))}catch(e){}plBan()};
 {const _d3=drawDash;drawDash=function(){const r=_d3.apply(this,arguments);try{plBan()}catch(e){}return r}}
 setInterval(()=>{try{plBan()}catch(e){}},600000);
-
+setTimeout(()=>{try{plTgAuto()}catch(e){}},20000);setInterval(()=>{try{plTgAuto()}catch(e){}},600000);
 idbReady.then(()=>{
 loadLocal();drawDash();drawCusts();drawItems();calc();bkInfo();applyFeatures();lockInit();drawTrash();loadMsgUI();
 recRun();drawCusts();rsUpd();qUpd();
