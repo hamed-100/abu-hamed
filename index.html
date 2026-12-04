@@ -452,6 +452,27 @@ body.xl #rows .row .ofb{text-align:right;font-size:11.5px;padding:2px 8px}
 #puRows input[type=number],#puPaid{-moz-appearance:textfield;appearance:textfield}
 #puRows input::-webkit-inner-spin-button,#puRows input::-webkit-outer-spin-button,#puPaid::-webkit-inner-spin-button,#puPaid::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 #puRows input{font-size:14px}
+
+/* شكل شاشة السجل المضغوط */
+html.dashC #topRow{display:flex;gap:6px;align-items:flex-start}
+html.dashC #topRow #whWoodD{flex:1;min-width:0}
+html.dashC #topRow #plOpen{flex:none;width:auto!important;margin:0 0 6px!important;padding:6px 12px;font-size:13px;white-space:nowrap}
+html.dashC #sumBan,html.dashC #plBan{padding:6px 10px;gap:6px!important;margin-bottom:6px!important;font-size:13px}
+html.dashC #sumBan button,html.dashC #plBan button{padding:5px 12px;font-size:13px;min-height:0}
+html.dashC .tiles{gap:6px;margin-bottom:6px}
+html.dashC .tile{padding:6px 2px;gap:1px;border-radius:12px}
+html.dashC .tile .ti{font-size:17px}
+html.dashC .tile .tl{font-size:11px}
+html.dashC .tile .tv{font-size:15px;font-weight:700}
+html.dashC .hCard{padding:8px 10px}
+html.dashC #hTot{display:none}
+html.dashC #hFil{margin:6px 0 0!important}
+html.dashC #hFil button{padding:4px 2px;font-size:12px}
+html.dashC #hList .hday{flex-wrap:wrap;align-items:center;gap:1px 8px;margin:8px 2px 4px}
+html.dashC #hList .hday>span:first-child{order:1;flex:1;font-size:13px;color:var(--ink)}
+html.dashC #hList .hday>button{order:2;background:rgba(128,128,128,.16);border-radius:8px;padding:3px 10px!important;text-decoration:none}
+html.dashC #hList .hday>.num{order:3;flex-basis:100%;font-size:12px}
+html.dashC .dpn{display:block;font-size:11px;font-weight:500;opacity:.85}
 </style>
 <script>
 var THM_KEYS=[['acc','اللون الأساسي (الأزرار)'],['hdr','الشريط العلوي'],['gold','اللون الدهبي'],['bg','خلفية التطبيق'],['card','خلفية الكروت'],['ink','لون الكتابة'],['mute','كتابة باهتة'],['line','لون الحدود'],['tot','خلفية الأرقام']];
@@ -478,6 +499,7 @@ function thmCss(){var c='';['light','dark'].forEach(function(m){var v=thmVars(m,
 function thmMeta(){try{var dk=document.documentElement.getAttribute('data-theme')==='dark',m=dk?'dark':'light',o=thmOvr()[m]||{};document.querySelector('meta[name="theme-color"]').content=o.hdr||THM_DEF[m].hdr}catch(e){}}
 function thmApply(){var st=document.getElementById('themeCss');if(!st){st=document.createElement('style');st.id='themeCss';document.head.appendChild(st)}st.textContent=thmCss();thmMeta()}
 try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}
+try{if(localStorage.getItem('dashLook')!=='o')document.documentElement.classList.add('dashC')}catch(e){}
 thmApply();
 </script>
 
@@ -517,7 +539,7 @@ thmApply();
 <section id="t-dash" class="hide">
   <div class="card hide" id="chBan3"></div>
   <div id="whAlertD"></div>
-  <div id="whWoodD"></div>
+  <div id="topRow"><div id="whWoodD"></div></div>
   <div class="card hide" id="sumBan" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px"><span style="flex:1;min-width:150px">🌙 لسه ماتبعتش ملخص النهارده</span><button class="main b-green" id="sumNow" type="button" style="margin:0">📲 ابعته</button><button class="alt" id="sumLater" type="button" style="margin:0">بعدين</button></div>
   <div class="card hide" id="plBan" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px"><span style="flex:1;min-width:150px" id="plBanT">💲 قايمة الأسعار لسه ماتبعتتش</span><button class="main b-green" id="plBanGo" type="button" style="margin:0">📲 ابعتها</button><button class="alt" id="plBanLater" type="button" style="margin:0">بعدين</button></div>
   <button class="alt" id="plOpen" type="button" style="width:100%;margin:0 0 10px">💲 قايمة الأسعار</button>
@@ -870,6 +892,10 @@ thmApply();
     <label class="opt"><input type="checkbox" id="calcOn"> إظهار الآلة الحاسبة</label>
     <label class="opt"><input type="checkbox" id="themeChk"> الوضع الليلي</label>
     <label class="opt"><input type="checkbox" id="rndChk"> تقريب المبالغ لأقرب جنيه (من غير قروش)</label></div>
+  <div class="card sgp" data-sg="look"><b>🧩 شكل شاشة السجل</b>
+    <div class="mute" style="margin:4px 0 6px">اختار الشكل اللي يريحك، وتقدر تغيّره في أي وقت. الأرقام والمعاملات هي هي في الاتنين.</div>
+    <div class="seg s" id="dlSeg"><button type="button" data-dl="c">مضغوط (جديد)</button><button type="button" data-dl="o">الشكل الحالي</button></div>
+  </div>
   <details class="card sgp" data-sg="look" id="thmD"><summary>🎨 ألوان التطبيق</summary>
     <div class="mute" style="margin:6px 0">اختار ثيم جاهز أو غيّر كل لون بنفسك، للوضع العادي والليلي كل واحد لوحده. التغيير بيظهر فوراً، وتحت كل وضع معاينة صغيرة.</div>
     <div id="thmBody"></div>
@@ -954,7 +980,7 @@ thmApply();
     <label class="opt"><input type="checkbox" id="whWdOn"> إظهار أمتار الخشب (زان/سويد) في السجل</label>
     <label style="margin-top:6px">أنواع خشب تتحسب لوحدها (مثال: زان). باقي الأصناف بتتحسب سويد</label>
     <textarea id="woodsT" rows="2" style="direction:rtl;text-align:right;font-size:14px"></textarea></div>
-  <div class="card sgh"><b>رقم النسخة</b><div id="appVer" style="margin-top:4px;font-size:14px">الإصدار 1.0.105 · تحديث 24 نوفمبر 2026 · خانة «تكعيب الإذن» ظاهرة قبل الحفظ</div></div>
+  <div class="card sgh"><b>رقم النسخة</b><div id="appVer" style="margin-top:4px;font-size:14px">الإصدار 1.0.107 · تحديث 24 نوفمبر 2026 · خانة «تكعيب الإذن» ظاهرة قبل الحفظ</div></div>
 </section>
 
 <div id="calcModal" class="calc-modal hide">
@@ -1021,9 +1047,9 @@ let _errTg=0;
 function errTxt(l){return l.map(x=>new Date(x.t).toLocaleString('ar-EG')+' · '+x.m+(x.s?' · '+x.s:'')+(x.n>1?' (×'+x.n+')':'')).join('\n')||'مفيش أخطاء متسجلة ✓'}
 function errUI(){try{const b=document.getElementById('errBox');if(b&&!b.classList.contains('hide'))b.textContent=errTxt(errGet().slice(-15).reverse())}catch(e){}}
 function errAdd(m,src){let msg='';try{msg=String(m||'').slice(0,300);if(!msg||msg==='Script error.'||/ResizeObserver/.test(msg))return;
-  const l=errGet(),last=l[l.length-1];if(last&&last.m===msg&&Date.now()-last.t<6e4){last.n=(last.n||1)+1}else l.push({t:Date.now(),m:msg,s:String(src||'').slice(0,80),v:'1.0.105'});
+  const l=errGet(),last=l[l.length-1];if(last&&last.m===msg&&Date.now()-last.t<6e4){last.n=(last.n||1)+1}else l.push({t:Date.now(),m:msg,s:String(src||'').slice(0,80),v:'1.0.107'});
   while(l.length>40)l.shift();localStorage.setItem(ERRK,JSON.stringify(l));errUI()}catch(e){return}
-  try{if(pget('errTg',false)&&tgOk()&&Date.now()-_errTg>6e5){_errTg=Date.now();tgText('⚠ خطأ في البرنامج (1.0.105)\n'+msg+(src?'\n'+src:''),'rep').catch(()=>{})}}catch(e){}}
+  try{if(pget('errTg',false)&&tgOk()&&Date.now()-_errTg>6e5){_errTg=Date.now();tgText('⚠ خطأ في البرنامج (1.0.107)\n'+msg+(src?'\n'+src:''),'rep').catch(()=>{})}}catch(e){}}
 window.addEventListener('error',e=>errAdd(e.message,((e.filename||'').split('/').pop()||'')+(e.lineno?':'+e.lineno:'')));
 window.addEventListener('unhandledrejection',e=>errAdd('Promise: '+((e.reason&&e.reason.message)||e.reason),''));
 setTimeout(()=>{const g=i=>document.getElementById(i);
@@ -2659,7 +2685,7 @@ notiSt();
 $('rndChk').checked=RND();$('rndChk').onchange=()=>{svk('rndOn',$('rndChk').checked?'1':'0');calc();drawCusts();dueBan()};
 dueRun();
 /* ---------- صفحة الربح ---------- */
-let pfShow=false,pfMode='d',pfOpen='',pfInv='',pfIO=true,pfMsg='';
+let pfShow=false,pfMode='d',pfOpen='',pfInv='',pfIO=true,pfMsg='',pfMO=false,pfGE=false;
 const pfM=x=>pfShow?f(x):'••••';
 function rowMult(x){const w=+x.w||0,h=+x.h||0,t=+x.th||0,c=+x.c||0;return x.u==='م³'?w*h*t/1e7*c:x.u==='م²'?rd2(w*h/1e4*c):c}
 function rowCost(x){return RN(rowMult(x)*(+x.cp||0))}
@@ -2675,13 +2701,13 @@ const invMiss=r=>(r.rows||[]).some(x=>!(effCp(x)>0));
 function pfGroups(){const m=new Map();S.items.filter(it=>it.type==='mq').forEach(it=>{const k=grpKey(it.name);if(!k)return;let g=m.get(k);if(!g){g={k,label:grpLabel(it.name),items:[],ps:{}};m.set(k,g)}g.items.push(it);g.ps[it.p]=(g.ps[it.p]||0)+1});return[...m.values()].sort((a,b)=>a.label.localeCompare(b.label,'ar',{numeric:true}))}
 function wkStart(ts){const d=new Date(ts);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+1)%7));return d.getTime()}
 function pfAgg(a,b){const l=S.invoices.filter(r=>r.type==='inv'&&r.ts>=a&&r.ts<b);let sales=0,cost=0,miss=0;l.forEach(r=>{sales+=(+r.sub||0)-invXp(r)-invDisc(r);cost+=invCostOf(r);if(invMiss(r))miss++});let rt=0;S.invoices.forEach(r=>{if(r.ret&&r.ts>=a&&r.ts<b){rt+=+r.amount||0;sales-=+r.amount||0;cost-=+r.cost||0}});sales=rd2(sales);cost=rd2(cost);return{l,n:l.length,sales,cost,rt:rd2(rt),profit:rd2(sales-cost),miss}}
-function pfCard(t,a,b){const g=pfAgg(a,b),pc=g.sales>0?Math.round(g.profit/g.sales*100):0;
-  return '<div class="stat-card '+(g.profit>=0?'good':'warn')+'"><div class="stat-label">'+t+'</div><div class="stat-value num">'+pfM(g.profit)+'</div><div class="mute" style="font-size:12px">مبيعات '+pfM(g.sales)+' · تكلفة '+pfM(g.cost)+'</div>'+(g.sales?'<div class="mute" style="font-size:12px">هامش '+(pfShow?pc+'%':'••')+'</div>':'')+(g.miss?'<div style="font-size:11px;color:var(--danger)">⚠ '+g.miss+' فاتورة ناقصة سعر شراء</div>':'')+'</div>'}
+function pfCard(t,a,b,pv){const g=pfAgg(a,b),pc=g.sales>0?Math.round(g.profit/g.sales*100):0,pp=pv?pfAgg(pv[0],pv[1]):null;
+  return '<div class="stat-card '+(g.profit>=0?'good':'warn')+'"><div class="stat-label">'+t+'</div><div class="stat-value num">'+pfM(g.profit)+'</div><div class="mute" style="font-size:12px">مبيعات '+pfM(g.sales)+' · تكلفة '+pfM(g.cost)+'</div>'+(g.sales?'<div class="mute" style="font-size:12px">هامش '+(pfShow?pc+'%':'••')+'</div>':'')+pfDelta(g.profit,pp&&pp.profit,pv&&pv[2])+(g.miss?'<div style="font-size:11px;color:var(--danger)">⚠ '+g.miss+' فاتورة ناقصة سعر شراء</div>':'')+'</div>'}
 /* ---------- مصروفات + أفضل العملاء/الأصناف ---------- */
 const EXC=[['rent','🏠','إيجار'],['elec','⚡','كهربا'],['labor','👷','عمال'],['ship','🚚','نقل'],['fix','🔧','صيانة'],['oth','📦','أخرى']];
 let expCat='labor',expO=false,topO=false,topK='c',topR='m',expDay=0;
 const expSum=(a,b)=>rd2(S.expenses.filter(x=>x.ts>=a&&x.ts<b).reduce((s,x)=>s+(+x.amt||0),0));
-function pfNet(ms,me){const g=pfAgg(ms,me),ex=expSum(ms,me),net=rd2(g.profit-ex);return '<div class="stat-card '+(net>=0?'good':'warn')+'"><div class="stat-label">صافي الشهر</div><div class="stat-value num">'+pfM(net)+'</div><div class="mute" style="font-size:12px">ربح '+pfM(g.profit)+' − مصروفات '+pfM(ex)+'</div></div>'}
+function pfNet(ms,me,pv){const g=pfAgg(ms,me),ex=expSum(ms,me),net=rd2(g.profit-ex),pn=pv?rd2(pfAgg(pv[0],pv[1]).profit-expSum(pv[0],pv[1])):null;return '<div class="stat-card '+(net>=0?'good':'warn')+'"><div class="stat-label">صافي الشهر</div><div class="stat-value num">'+pfM(net)+'</div><div class="mute" style="font-size:12px">ربح '+pfM(g.profit)+' − مصروفات '+pfM(ex)+'</div>'+pfDelta(net,pn,pv&&pv[2])+'</div>'}
 function pfExpH(ms,me){const l=S.expenses.filter(x=>x.ts>=ms&&x.ts<me).sort((a,b)=>b.ts-a.ts),tot=expSum(ms,me),by={};l.forEach(x=>{by[x.cat]=(by[x.cat]||0)+(+x.amt||0)});
   const cats=EXC.map(c=>'<button type="button" class="ab'+(expCat===c[0]?' on':'')+'" data-ec="'+c[0]+'" style="padding:7px 4px;text-align:center">'+c[1]+' '+c[2]+'</button>').join('');
   const sm=EXC.some(c=>l.filter(x=>x.cat===c[0]).length>1)?EXC.filter(c=>by[c[0]]).map(c=>c[1]+' '+pfM(by[c[0]])).join(' · '):'';
@@ -2700,14 +2726,53 @@ function pfTopH(ms,me){const a=topR==='m'?ms:0,b=topR==='m'?me:Infinity,inv=S.in
     return '<div class="pfl"><span class="av">'+esc(String(g.n||'?').trim().charAt(0))+'</span><span style="flex:1;min-width:0"><b>'+(md[i]?'<span>'+md[i]+'</span> ':'')+esc(g.n)+'</b><br><span class="mute" style="font-size:12px">'+(topK==='c'?g.k+' فاتورة':rd2(g.q)+' '+esc(g.u)+' · '+g.k+' بند')+' · مبيعات '+pfM(g.sales)+(bal>0?' · <span style="color:var(--danger)">متبقي '+pfM(bal)+'</span>':'')+'</span></span><span style="text-align:center"><b class="num '+(pr>=0?'pos':'neg')+'">'+pfM(pr)+'</b><br><span class="mute" style="font-size:11px">ربح</span></span></div>'}).join('')||'<div class="mute" style="padding:6px 0">لا توجد مبيعات.</div>';
   const sg=(k,cur,arr)=>'<div class="seg s" style="flex:1;margin:0">'+arr.map(x=>'<button type="button" data-'+k+'="'+x[0]+'" class="'+(cur===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>';
   return '<details class="card" id="pfTopD"'+(topO?' open':'')+'><summary>🏆 الأفضل مبيعاً</summary><div><div style="display:flex;gap:6px;margin:6px 0">'+sg('tk',topK,[['c','👥 العملاء'],['i','🪵 الأصناف']])+sg('tpr',topR,[['m','الشهر ده'],['a','الكل']])+'</div>'+rows+'</div></details>'}
+
+/* ---------- إضافات شاشة الربح: مقارنة · شهري · تحصيل · هدف · ناقص سعر شراء · تقرير ---------- */
+function pfMonthLbl(a){try{return new Date(a).toLocaleDateString('ar-EG-u-nu-latn',{month:'long',year:'numeric'})}catch(e){const d=new Date(a);return d.getFullYear()+'/'+two(d.getMonth()+1)}}
+const pfPv=(a,pa,lab)=>[pa,Math.min(pa+(Date.now()-a),a),lab];
+function pfDelta(cur,prev,lab){if(prev==null||!lab||(!cur&&!prev))return'';const d=rd2(cur-prev),up=d>=0,pct=prev>0?Math.round(Math.abs(d)/prev*100):null;
+  const t=d===0?'= زي '+lab:(up?'▲ ':'▼ ')+(pfShow?(pct!==null?pct+'% ':pfM(Math.abs(d))+' '):'')+'عن '+lab;
+  return '<div style="font-size:11px" class="'+(d===0?'mute':up?'pos':'neg')+'">'+t+'</div>'}
+function pfChart(rows){if(!pfShow||!rows.length)return'';const pts=rows.map(r=>({a:r.a,v:pfAgg(r.a,r.b).profit})).reverse(),mx=Math.max(1,...pts.map(p=>Math.abs(p.v))),W=300,H=96,bw=W/pts.length,neg=pts.some(p=>p.v<0),mid=neg?H*.55:H-14;
+  const lab=a=>{const d=new Date(a);return pfMode==='m'?String(d.getMonth()+1):pfMode==='w'?d.getDate()+'/'+(d.getMonth()+1):String(d.getDate())};let b='';
+  pts.forEach((p,i)=>{const h=Math.max(1,Math.abs(p.v)/mx*(p.v>=0?mid-4:H-14-mid)),x=i*bw+bw*.18,w=bw*.64,y=p.v>=0?mid-h:mid;
+    b+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2" fill="'+(p.v>=0?'#16a34a':'#dc2626')+'"/><text x="'+(i*bw+bw/2).toFixed(1)+'" y="'+(H-2)+'" font-size="8" text-anchor="middle" fill="currentColor" opacity=".6">'+lab(p.a)+'</text>'});
+  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;margin:6px 0;color:var(--ink)" role="img" aria-label="رسم الربح">'+b+'<line x1="0" x2="'+W+'" y1="'+mid+'" y2="'+mid+'" stroke="currentColor" opacity=".25"/></svg>'}
+/* تقدير تحصيل الربح: الزبون بيسدد الأقدم الأول، فالمتبقي عليه بيتوزع على أحدث فواتيره */
+function pfCollEst(a,b){const by=new Map();S.invoices.forEach(r=>{if(r.type==='inv'){let l=by.get(r.cid);if(!l)by.set(r.cid,l=[]);l.push(r)}});let pend=0,profit=0;
+  by.forEach((l,cid)=>{const c=getC(cid);let D=c?Math.max(0,balOf(c)):0;l.sort((x,y)=>y.ts-x.ts);
+    for(const r of l){const v=(+r.sub||0)-invXp(r)-invDisc(r),pr=v-invCostOf(r);let take=0;if(D>0&&v>0){take=Math.min(D,v);D-=take}
+      if(r.ts>=a&&r.ts<b&&v>0){profit+=pr;pend+=pr*(take/v)}}});
+  return{profit:rd2(profit),pend:rd2(pend),coll:rd2(profit-pend)}}
+function pfCollH(a,b){if(!pfShow)return'';const e=pfCollEst(a,b);if(!(e.profit>0))return'';const pc=Math.max(0,Math.min(100,Math.round(e.coll/e.profit*100)));
+  return '<div class="card" style="padding:10px;margin-bottom:8px"><div class="ro" style="color:var(--ink)"><b>💵 تحصيل ربح الشهر (تقدير)</b><span class="num">'+pc+'%</span></div><div style="height:10px;border-radius:6px;background:rgba(220,38,38,.28);overflow:hidden;margin:6px 0"><div style="height:100%;width:'+pc+'%;background:#16a34a"></div></div><div class="mute" style="font-size:12px">اتحصّل حوالي <b class="pos">'+f(e.coll)+'</b> · لسه عند الزباين حوالي <b class="neg">'+f(Math.max(0,e.pend))+'</b>. التقدير بيفترض إن الزبون بيسدّد الأقدم الأول.</div></div>'}
+function pfGoalH(ms,me){const goal=+lsv('pfGoal','0')||0;
+  if(!(goal>0)||pfGE)return '<div class="card" style="padding:10px;margin-bottom:8px"><b>🎯 هدف ربح الشهر</b><div class="ro" style="gap:6px;margin-top:6px"><input id="pfGoalIn" type="number" inputmode="decimal" placeholder="مثلًا 100000" value="'+(goal>0?goal:'')+'" style="flex:1"><button type="button" class="main" id="pfGoalSet" style="flex:none">احفظ</button></div></div>';
+  const g=pfAgg(ms,me).profit,pc=Math.max(0,Math.min(100,Math.round(g/goal*100))),left=rd2(goal-g),dl=Math.max(1,Math.ceil((me-Date.now())/864e5));
+  return '<div class="card" style="padding:10px;margin-bottom:8px"><div class="ro" style="color:var(--ink)"><b>🎯 هدف الشهر: '+pfM(goal)+'</b><button type="button" class="ab" id="pfGoalEdit">تعديل</button></div><div style="height:10px;border-radius:6px;background:rgba(128,128,128,.25);overflow:hidden;margin:6px 0"><div style="height:100%;width:'+pc+'%;background:'+(pc>=100?'#16a34a':'var(--acc)')+'"></div></div><div class="mute" style="font-size:12px">'+(pfShow?(left>0?pc+'% · فاضل '+f(left)+' · يعني حوالي '+f(Math.ceil(left/dl))+' في اليوم لباقي '+dl+' يوم':'حققت الهدف ✓ 🎉 (زيادة '+f(-left)+')'):'اضغط 👁 عشان تشوف التقدم')+'</div></div>'}
+function pfMissH(){const l=S.invoices.filter(r=>r.type==='inv'&&invMiss(r)).sort((x,y)=>y.ts-x.ts);if(!l.length)return'';
+  let h='<details class="card" id="pfMissD"'+(pfMO?' open':'')+'><summary>⚠ فواتير ناقصة سعر شراء <b class="num neg">'+l.length+'</b></summary>';
+  if(!pfShow)h+='<div class="mute" style="margin:6px 0">اضغط 👁 إظهار الأرقام عشان تكتب أسعار الشراء.</div>';
+  else{h+='<div class="mute" style="margin:4px 0 6px;font-size:12px">اكتب سعر الشراء (للمتر المكعب) في البنود الناقصة، والربح بيتحسب فورًا.</div>';
+    l.slice(0,25).forEach(v=>{h+='<div style="border-top:1px solid var(--line);padding:6px 0"><div class="cn">#'+v.no+' · '+esc(v.cname)+' <span class="mute">'+dshort(v.ts)+'</span></div>';
+      (v.rows||[]).forEach((x,i)=>{if(effCp(x)>0)return;h+='<div class="g2" style="margin:4px 0"><div class="mute" style="font-size:12px;align-self:center">'+esc(x.n)+' · '+(x.th?x.th+'/':'')+x.w+'/'+x.h+' · عدد '+x.c+'</div><div><input type="number" inputmode="decimal" data-pcp="'+v.id+':'+i+'" placeholder="سعر الشراء"></div></div>'});h+='</div>'});
+    if(l.length>25)h+='<div class="mute">و '+(l.length-25)+' فاتورة تانية…</div>'}
+  return h+'</details>'}
+function pfReport(){const n=new Date(),t0=dayStart(Date.now()),wk=wkStart(Date.now()),ms=new Date(n.getFullYear(),n.getMonth(),1).getTime(),me=new Date(n.getFullYear(),n.getMonth()+1,1).getTime();
+  const rows=[['النهارده',t0,dayEnd(t0)],['الأسبوع ده',wk,addDays(wk,7)],['الشهر ده',ms,me]].map(([l,a,b])=>{const g=pfAgg(a,b);return[l,f(g.sales),f(g.cost),f(g.profit),(g.sales>0?Math.round(g.profit/g.sales*100):0)+'%']});
+  const g=pfAgg(ms,me),ex=expSum(ms,me),net=rd2(g.profit-ex),e=pfCollEst(ms,me),sum=[['ربح الشهر',f(g.profit),1],['مصروفات الشهر',f(ex)],['صافي الشهر',f(net),1]];
+  if(e.profit>0)sum.push(['اتحصّل من ربح الشهر (تقدير)',f(e.coll)]);
+  const goal=+lsv('pfGoal','0')||0;if(goal>0)sum.push(['هدف الشهر',f(goal)+'  ('+Math.round(g.profit/goal*100)+'%)']);
+  window._baseCv=null;return sheet({title:'تقرير الربح',name:'',sub:plDateTxt(),date:stamp(Date.now()),tables:[{th:['الفترة','المبيعات','التكلفة','الربح','الهامش'],w:[.22,.21,.21,.21,.15],rows}],sum})}
 function drawPf(){recRun();const n=new Date(),t0=dayStart(Date.now()),DAY=864e5,wk=wkStart(Date.now()),ms=new Date(n.getFullYear(),n.getMonth(),1).getTime(),me=new Date(n.getFullYear(),n.getMonth()+1,1).getTime();
   const dayAt=i=>new Date(n.getFullYear(),n.getMonth(),n.getDate()-i).getTime();
   const wkAt=i=>{const d=new Date(wk);d.setDate(d.getDate()-7*i);return d.getTime()};
   let rows=[];
   if(pfMode==='d')for(let i=0;i<14;i++){const a=dayAt(i),b=dayAt(i-1);rows.push({k:'d'+a,label:dayLabel(a),a,b})}
+  else if(pfMode==='m')for(let i=0;i<12;i++){const a=new Date(n.getFullYear(),n.getMonth()-i,1).getTime(),b=new Date(n.getFullYear(),n.getMonth()-i+1,1).getTime();rows.push({k:'m'+a,label:pfMonthLbl(a),a,b})}
   else for(let i=0;i<8;i++){const a=wkAt(i),b=wkAt(i-1);rows.push({k:'w'+a,label:'أسبوع '+dshort(a)+' ← '+dshort(b-1),a,b})}
   const list=rows.map(r=>{const g=pfAgg(r.a,r.b),open=pfOpen===r.k;
-    let h='<div class="rec pfr" data-pfo="'+r.k+'"><div style="flex:1;min-width:0"><div class="cn">'+r.label+'</div><div class="mute">'+g.n+' فاتورة · مبيعات '+pfM(g.sales)+(g.rt?' · ↩️ '+pfM(g.rt):'')+(g.miss?' · <span style="color:var(--danger)">⚠ '+g.miss+' ناقصة</span>':'')+'</div></div><b class="num '+(g.profit>=0?'pos':'neg')+'">'+pfM(g.profit)+'</b></div>';
+    let h='<div class="rec pfr" data-pfo="'+r.k+'"><div style="flex:1;min-width:0"><div class="cn">'+r.label+'</div><div class="mute">'+g.n+' فاتورة · مبيعات '+pfM(g.sales)+(g.rt?' · ↩️ '+pfM(g.rt):'')+(g.miss?' · <span style="color:var(--danger)">⚠ '+g.miss+' ناقصة</span>':'')+'</div>'+(pfMode==='m'?'<div class="mute" style="font-size:12px">هامش '+(pfShow&&g.sales>0?Math.round(g.profit/g.sales*100)+'%':'••')+' · مصروفات '+pfM(expSum(r.a,r.b))+' · صافي '+pfM(rd2(g.profit-expSum(r.a,r.b)))+'</div>':'')+'</div><b class="num '+(g.profit>=0?'pos':'neg')+'">'+pfM(g.profit)+'</b></div>';
     if(open){h+='<div class="pfx">'+(g.l.length?g.l.sort((x,y)=>y.ts-x.ts).map(v=>{const pr=rd2((+v.sub||0)-invXp(v)-invDisc(v)-invCostOf(v)),oi=pfInv===v.id;
       let d='<div class="rec pfr" data-pfi="'+v.id+'" style="margin:0"><div style="flex:1;min-width:0"><div class="cn">#'+v.no+' · '+esc(v.cname)+'</div><div class="mute">مبيعات '+pfM((+v.sub||0)-invXp(v)-invDisc(v))+' · تكلفة '+pfM(invCostOf(v))+(invMiss(v)?' · <span style="color:var(--danger)">⚠ ناقص سعر شراء</span>':'')+'</div></div><b class="num '+(pr>=0?'pos':'neg')+'">'+pfM(pr)+'</b></div>';
       if(oi){d+=pfShow?'<div style="padding:4px 6px">'+(v.rows||[]).map((x,i)=>'<div class="pfrw"><div class="mute" style="font-size:12px">'+esc(x.n)+' · '+(x.th?x.th+'/':'')+x.w+'/'+x.h+' · عدد '+x.c+'</div><div class="g2"><div><label>سعر البيع</label><b class="num">'+f(x.p)+'</b></div><div><label>سعر الشراء</label><input type="number" inputmode="decimal" data-pcp="'+v.id+':'+i+'" value="'+(x.cp||'')+'" placeholder="'+(effCp(x)||0)+'"></div></div><div class="mute" style="font-size:12px">ربح البند: <b class="num '+(((+x.v||0)-effCv(x))>=0?'pos':'neg')+'">'+f((+x.v||0)-effCv(x))+'</b>'+(+x.cp>0?'':' <span>(بالسعر المسجّل للمقاس)</span>')+'</div></div>').join('')+'</div>':'<div class="mute" style="padding:6px">اضغط 👁 إظهار الأرقام عشان تشوف وتعدّل أسعار الشراء.</div>'}
@@ -2715,13 +2780,16 @@ function drawPf(){recRun();const n=new Date(),t0=dayStart(Date.now()),DAY=864e5,
     return h}).join('');
   const itemsH=pfShow?pfGroups().map(g=>{const cost=grpCost(g.label),pk=Object.keys(g.ps).sort((x,y)=>g.ps[y]-g.ps[x])[0],mg=cost>0&&+pk>0?Math.round((pk-cost)/pk*100):null;
     return '<div class="pfrw ro" style="color:var(--ink);gap:8px"><span style="flex:1;min-width:0"><b>'+esc(g.label)+'</b><br><span class="mute" style="font-size:12px">'+g.items.length+' صنف · بيع '+f(pk)+(mg!==null?' · هامش '+mg+'%':'')+'</span></span><input type="number" inputmode="decimal" data-gcp="'+esc(g.k)+'" value="'+(cost||'')+'" placeholder="سعر الشراء" style="width:110px;flex:none"></div>'}).join('')||'<div class="mute">لا توجد أصناف.</div>':'<div class="mute">اضغط 👁 إظهار الأرقام عشان تشوف وتعدّل أسعار الشراء.</div>';
-  $('pfBody').innerHTML='<div class="ro" style="color:var(--ink);margin-bottom:8px"><b style="font-size:17px">💰 الربح</b><button type="button" class="ab" id="pfEye">'+(pfShow?'🙈 إخفاء الأرقام':'👁 إظهار الأرقام')+'</button></div>'+
-   '<div class="stat-grid">'+pfCard('ربح النهارده',t0,dayEnd(t0))+pfCard('ربح الأسبوع ده',wk,addDays(wk,7))+pfCard('ربح الشهر ده',ms,me)+pfNet(ms,me)+'</div><div class="mute" style="font-size:12px;margin:-2px 2px 8px">الربح = المبيعات (بعد الخصم، من غير المشال والمصاريف) − سعر الشراء، بيتحسب يوم الفاتورة. الصافي = ربح الشهر − المصروفات.</div>'+pfExpH(ms,me)+pfTopH(ms,me)+
+  $('pfBody').innerHTML='<div class="ro" style="color:var(--ink);margin-bottom:8px"><b style="font-size:17px">💰 الربح</b><span style="display:flex;gap:6px"><button type="button" class="ab" id="pfSend">📲 تقرير</button><button type="button" class="ab" id="pfEye">'+(pfShow?'🙈 إخفاء الأرقام':'👁 إظهار الأرقام')+'</button></span></div>'+
+   '<div class="stat-grid">'+pfCard('ربح النهارده',t0,dayEnd(t0),pfPv(t0,addDays(t0,-1),'أمس لنفس الوقت'))+pfCard('ربح الأسبوع ده',wk,addDays(wk,7),pfPv(wk,addDays(wk,-7),'الأسبوع اللي فات لنفس الفترة'))+pfCard('ربح الشهر ده',ms,me,pfPv(ms,new Date(n.getFullYear(),n.getMonth()-1,1).getTime(),'الشهر اللي فات لنفس الفترة'))+pfNet(ms,me,pfPv(ms,new Date(n.getFullYear(),n.getMonth()-1,1).getTime(),'الشهر اللي فات لنفس الفترة'))+'</div><div class="mute" style="font-size:12px;margin:-2px 2px 8px">الربح = المبيعات (بعد الخصم، من غير المشال والمصاريف) − سعر الشراء، بيتحسب يوم الفاتورة. الصافي = ربح الشهر − المصروفات.</div>'+pfCollH(ms,me)+pfGoalH(ms,me)+pfMissH()+pfExpH(ms,me)+pfTopH(ms,me)+
    '<details class="card" id="pfItemsD"'+(pfIO?' open':'')+'><summary>🏷️ أسعار الشراء (سجّلها مرة واحدة)</summary><div class="mute" style="margin:4px 0 6px">اكتب سعر الشراء مرة واحدة لكل مقاس (مثلاً 6*1 = 17000، 7*1 = 18000). كل الأطوال (300 - 6*1 و330 - 6*1 ...) بتاخد نفس السعر، وأي فاتورة جديدة أو قديمة بتحسب الربح لوحدها من غير ما تكتب حاجة. بنفس وحدة سعر البيع (للمتر المكعب)، وميظهرش للزبون أبداً.</div>'+itemsH+'<button type="button" class="ab" id="pfFill" style="margin-top:8px">ثبّت الأسعار دي في الفواتير القديمة الناقصة</button><div class="info" id="pfMsg">'+esc(pfMsg)+'</div></details>'+
-   '<div class="card"><div class="seg s"><button data-pfm="d" class="'+(pfMode==='d'?'on':'')+'">كل يوم</button><button data-pfm="w" class="'+(pfMode==='w'?'on':'')+'">كل أسبوع</button></div>'+list+'</div>';
-  const d=$('pfItemsD');if(d)d.addEventListener('toggle',()=>{pfIO=d.open});const e1=$('pfExpD');if(e1)e1.addEventListener('toggle',()=>{expO=e1.open});const e2=$('pfTopD');if(e2)e2.addEventListener('toggle',()=>{topO=e2.open})}
+   '<div class="card"><div class="seg s"><button data-pfm="d" class="'+(pfMode==='d'?'on':'')+'">كل يوم</button><button data-pfm="w" class="'+(pfMode==='w'?'on':'')+'">كل أسبوع</button><button data-pfm="m" class="'+(pfMode==='m'?'on':'')+'">كل شهر</button></div>'+pfChart(rows)+list+'</div>';
+  const d=$('pfItemsD');if(d)d.addEventListener('toggle',()=>{pfIO=d.open});const e1=$('pfExpD');if(e1)e1.addEventListener('toggle',()=>{expO=e1.open});const e2=$('pfTopD');if(e2)e2.addEventListener('toggle',()=>{topO=e2.open});const e3=$('pfMissD');if(e3)e3.addEventListener('toggle',()=>{pfMO=e3.open})}
 $('pfBody').addEventListener('click',e=>{const t=e.target;
   if(t.closest('#pfEye')){pfShow=!pfShow;drawPf();return}
+  if(t.closest('#pfSend')){const ph=lsv('sumPh','');window._selfNext=true;showImg(pfReport(),'تقرير-الربح.png','تقرير الربح'+(ph?'':' · (حط رقم الواتس بتاعك في الإعدادات ← الإقفال والتقارير عشان زر واتساب يفتح شاتك)'),false,ph,null);return}
+  if(t.closest('#pfGoalSet')){const v=nv(a2e((($('pfGoalIn')||{}).value)||'').replace(/,/g,''));try{localStorage.setItem('pfGoal',String(v>0?v:0))}catch(e){}pfGE=false;drawPf();return}
+  if(t.closest('#pfGoalEdit')){pfGE=true;drawPf();return}
   const m=t.closest('[data-pfm]');if(m){pfMode=m.dataset.pfm;pfOpen='';pfInv='';drawPf();return}
   if(t.closest('input,label'))return;
   const i=t.closest('[data-pfi]');if(i){pfInv=pfInv===i.dataset.pfi?'':i.dataset.pfi;drawPf();return}
@@ -2921,7 +2989,7 @@ function drawDash(){chBanDraw();
   {const dp=l.reduce((a,r)=>a+(r.type==='pay'&&!r.ret?pd(r):0),0);$('hTot').textContent=l.length+' معاملة · مبيعات '+f(l.reduce((a,r)=>a+val(r),0))+' · مدفوع '+f(l.reduce((a,r)=>a+pd(r),0))+(dp>0?' (منها دفعات '+f(dp)+')':'')}
   let last='',h='';
   l.slice(0,hLim).forEach(r=>{const k=dshort(r.ts);
-    if(k!==last){last=k;h+=`<div class="hday"><span>${dayLabel(r.ts)}</span><span class="num">مبيعات ${f(T[k].s)} · مدفوع ${f(T[k].p)}${T[k].d>0?' (منها دفعات '+f(T[k].d)+')':''}</span>${pget('dayCl',true)?`<button class="lnk" data-dc="${r.ts}" style="padding:0 4px;font-size:12px">🧾 إقفال</button>`:''}</div>`}
+    if(k!==last){last=k;h+=`<div class="hday"><span>${dayLabel(r.ts)}</span><span class="num">مبيعات ${f(T[k].s)} · مدفوع ${f(T[k].p)}${T[k].d>0?'<span class="dpn"> (منها دفعات '+f(T[k].d)+')</span>':''}</span>${pget('dayCl',true)?`<button class="lnk" data-dc="${r.ts}" style="padding:0 4px;font-size:12px">🧾 إقفال</button>`:''}</div>`}
     h+=`<div class="hrow" data-h="${r.id}"><div class="hl"><b>${esc(r.cname)}</b><span class="mute">${r.type==='pay'?(plab(r)):'فاتورة #'+r.no}${r.code?' · كود '+fc(r):''} · ${hm(r.ts)}${pmIco(r)?' · '+pmIco(r):''}</span></div><div class="hr">${r.type==='pay'?`<b class="num">${r.ret?'-':''}${f(r.amount)}</b><span class="tag ${(r.ret||r.refund)?'dr':'ok'}">${plab(r)}</span>`:`<b class="num">${f(val(r))}</b>${r.rest>0?`<span class="tag dr"${(+r.prev||0)!==0?' title="إجمالي حسابه بعد الفاتورة (شامل السابق)"':''}>${(+r.prev||0)!==0?'حسابه':'متبقي'} ${f(r.rest)}</span>`:`<span class="tag ok">مدفوعة</span>`}`}</div></div>`});
   if(l.length>hLim)h+=`<button class="lnk" data-more="1">عرض المزيد (${l.length-hLim})</button>`;
   if(!q&&hP==='w'){const older=S.invoices.filter(r=>r.ts<from&&fl(r));
@@ -3689,6 +3757,16 @@ $('plRemH').onchange=()=>{let h=parseInt($('plRemH').value,10);h=isNaN(h)?9:Math
 {const _d3=drawDash;drawDash=function(){const r=_d3.apply(this,arguments);try{plBan()}catch(e){}return r}}
 setInterval(()=>{try{plBan()}catch(e){}},600000);
 setTimeout(()=>{try{plTgAuto()}catch(e){}},20000);setInterval(()=>{try{plTgAuto()}catch(e){}},600000);
+
+/* ===== شكل شاشة السجل: مضغوط / الحالي ===== */
+function dashLook(){return lsv('dashLook','c')==='o'?'o':'c'}
+function dashLookApply(){const c=dashLook()==='c';document.documentElement.classList.toggle('dashC',c);
+  const pl=$('plOpen'),row=$('topRow'),t=document.querySelector('#t-dash .tiles');
+  if(pl&&row&&t&&t.parentNode){if(c){if(pl.parentNode!==row)row.appendChild(pl);pl.textContent='💲 الأسعار'}else{if(pl.parentNode!==t.parentNode)t.parentNode.insertBefore(pl,t);pl.textContent='💲 قايمة الأسعار'}}
+  document.querySelectorAll('#dlSeg button').forEach(b=>b.classList.toggle('on',b.dataset.dl===dashLook()))}
+if($('dlSeg'))$('dlSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem('dashLook',b.dataset.dl)}catch(_){}dashLookApply()};
+dashLookApply();
+
 idbReady.then(()=>{
 loadLocal();drawDash();drawCusts();drawItems();calc();bkInfo();applyFeatures();lockInit();drawTrash();loadMsgUI();
 recRun();drawCusts();rsUpd();qUpd();
