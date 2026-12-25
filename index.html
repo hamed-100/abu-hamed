@@ -72,14 +72,15 @@ table.st{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
 #dDebtBox .rec .cb{font-size:12px;padding:2px 8px}
 
 /* ===== شكل السجل: بلاطات + بحث ===== */
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:10px}
+.tiles .tile{grid-column:span 2}.tiles .tile.w3{grid-column:span 3}
 .tile{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 3px 9px;border-radius:14px;border:1px solid var(--tb);background:var(--tg);cursor:pointer;box-shadow:var(--shadow);text-align:center;min-width:0;transition:transform .15s}
 .tile:active{transform:scale(.96)}
 .tile .ti{font-size:24px;line-height:1.1}
 .tile .tl{font-size:11.5px;color:var(--ink);white-space:nowrap}
 .tile .tv{font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;max-width:100%}
-.t-g{--tg:#e3efe5;--tb:#c6dccb}.t-b{--tg:#e3e9f6;--tb:#bccae6}.t-y{--tg:#f6ebd6;--tb:#e3cfa6}.t-p{--tg:#ebe5f4;--tb:#cfc4e3}
-[data-theme="dark"] .t-g{--tg:#1d2e22;--tb:#2f4a37}[data-theme="dark"] .t-b{--tg:#1c2536;--tb:#2f3f5c}[data-theme="dark"] .t-y{--tg:#33250f;--tb:#5a4220}[data-theme="dark"] .t-p{--tg:#272032;--tb:#43375a}
+.t-g{--tg:#e3efe5;--tb:#c6dccb}.t-b{--tg:#e3e9f6;--tb:#bccae6}.t-y{--tg:#f6ebd6;--tb:#e3cfa6}.t-p{--tg:#ebe5f4;--tb:#cfc4e3}.t-t{--tg:#dff0f0;--tb:#b5d6d6}
+[data-theme="dark"] .t-g{--tg:#1d2e22;--tb:#2f4a37}[data-theme="dark"] .t-b{--tg:#1c2536;--tb:#2f3f5c}[data-theme="dark"] .t-y{--tg:#33250f;--tb:#5a4220}[data-theme="dark"] .t-p{--tg:#272032;--tb:#43375a}[data-theme="dark"] .t-t{--tg:#1a2f31;--tb:#2c5256}
 .hCard{padding:12px 12px 10px}
 .hsrch{position:relative}
 .hsrch input{border-radius:10px;padding:11px 12px 11px 40px;font-size:15px}
@@ -547,9 +548,10 @@ thmApply();
   <button class="alt" id="ntbOpen" type="button" style="width:100%;margin:0 0 10px">📒 نوتة الحسابات</button>
   <div class="tiles">
     <div class="tile t-g" id="dTodayCard" role="button"><span class="ti">💰</span><span class="tl">مبيعات اليوم ›</span><span class="tv num" id="d_today">0</span></div>
-    <div class="tile t-b" id="dPaidCard" role="button"><span class="ti">💵</span><span class="tl">المدفوع اليوم ›</span><span class="tv num" id="d_todayPaid">0</span></div>
-    <div class="tile t-y" id="dDebtCard" role="button"><span class="ti">📒</span><span class="tl">المديونيات ›</span><span class="tv num" id="d_debt">0</span></div>
+    <div class="tile t-t" id="dWkCard" role="button"><span class="ti">🗓️</span><span class="tl">مبيعات الأسبوع ›</span><span class="tv num" id="d_wk">0</span></div>
     <div class="tile t-p" id="dWeekCard" role="button"><span class="ti">📊</span><span class="tl">مبيعات الشهر ›</span><span class="tv num" id="d_week">0</span></div>
+    <div class="tile t-b w3" id="dPaidCard" role="button"><span class="ti">💵</span><span class="tl">المدفوع اليوم ›</span><span class="tv num" id="d_todayPaid">0</span></div>
+    <div class="tile t-y w3" id="dDebtCard" role="button"><span class="ti">📒</span><span class="tl">المديونيات ›</span><span class="tv num" id="d_debt">0</span></div>
   </div>
   <div class="card hide" id="cmpBox"></div>
   <div class="card hide" id="dDebtBox"></div>
@@ -1005,7 +1007,7 @@ thmApply();
     <label class="opt"><input type="checkbox" id="whWdOn"> إظهار أمتار الخشب (زان/سويد) في السجل</label>
     <label style="margin-top:6px">أنواع خشب تتحسب لوحدها (مثال: زان). باقي الأصناف بتتحسب سويد</label>
     <textarea id="woodsT" rows="2" style="direction:rtl;text-align:right;font-size:14px"></textarea></div>
-  <div class="card sgh"><b>رقم النسخة</b><div id="appVer" style="margin-top:4px;font-size:14px">الإصدار 1.0.110 · تحديث 24 نوفمبر 2026 · خانة «تكعيب الإذن» ظاهرة قبل الحفظ</div></div>
+  <div class="card sgh"><b>رقم النسخة</b><div id="appVer" style="margin-top:4px;font-size:14px">الإصدار 1.0.112 · تحديث 24 نوفمبر 2026 · خانة «تكعيب الإذن» ظاهرة قبل الحفظ</div></div>
 </section>
 
 <div id="calcModal" class="calc-modal hide">
@@ -1072,9 +1074,9 @@ let _errTg=0;
 function errTxt(l){return l.map(x=>new Date(x.t).toLocaleString('ar-EG')+' · '+x.m+(x.s?' · '+x.s:'')+(x.n>1?' (×'+x.n+')':'')).join('\n')||'مفيش أخطاء متسجلة ✓'}
 function errUI(){try{const b=document.getElementById('errBox');if(b&&!b.classList.contains('hide'))b.textContent=errTxt(errGet().slice(-15).reverse())}catch(e){}}
 function errAdd(m,src){let msg='';try{msg=String(m||'').slice(0,300);if(!msg||msg==='Script error.'||/ResizeObserver/.test(msg))return;
-  const l=errGet(),last=l[l.length-1];if(last&&last.m===msg&&Date.now()-last.t<6e4){last.n=(last.n||1)+1}else l.push({t:Date.now(),m:msg,s:String(src||'').slice(0,80),v:'1.0.110'});
+  const l=errGet(),last=l[l.length-1];if(last&&last.m===msg&&Date.now()-last.t<6e4){last.n=(last.n||1)+1}else l.push({t:Date.now(),m:msg,s:String(src||'').slice(0,80),v:'1.0.112'});
   while(l.length>40)l.shift();localStorage.setItem(ERRK,JSON.stringify(l));errUI()}catch(e){return}
-  try{if(pget('errTg',false)&&tgOk()&&Date.now()-_errTg>6e5){_errTg=Date.now();tgText('⚠ خطأ في البرنامج (1.0.110)\n'+msg+(src?'\n'+src:''),'rep').catch(()=>{})}}catch(e){}}
+  try{if(pget('errTg',false)&&tgOk()&&Date.now()-_errTg>6e5){_errTg=Date.now();tgText('⚠ خطأ في البرنامج (1.0.112)\n'+msg+(src?'\n'+src:''),'rep').catch(()=>{})}}catch(e){}}
 window.addEventListener('error',e=>errAdd(e.message,((e.filename||'').split('/').pop()||'')+(e.lineno?':'+e.lineno:'')));
 window.addEventListener('unhandledrejection',e=>errAdd('Promise: '+((e.reason&&e.reason.message)||e.reason),''));
 setTimeout(()=>{const g=i=>document.getElementById(i);
@@ -3006,6 +3008,7 @@ function drawDebtBox(){const b=$('dDebtBox');if(!b||b.classList.contains('hide')
      ((l.length&&pget('bulkRem',true)?'<button class="main b-green" id="dBulkRem" style="width:100%;margin-bottom:6px">📨 تذكير كل المديونين</button>':'')+(l.length?'<button class="main b-green" id="dBulkStm" style="width:100%;margin-bottom:6px">📨 كشف حساب للكل</button>':'')))+
    colGroupsH(L,'data-dopen','<p class="mute">'+(dbF==='ovd'?'مفيش متأخرين 👌':'لا يوجد مديونين.')+'</p>')}
 $('dWeekCard').onclick=()=>showMonth(Date.now());
+$('dWkCard').onclick=()=>showWeek(Date.now());
 $('cmpBtn').onclick=()=>{$('cmpBox').classList.toggle('hide');try{drawCmp()}catch(e){}};
 $('hOpt').onclick=()=>{$('hPanel').classList.toggle('hide');$('hOpt').classList.toggle('on',!$('hPanel').classList.contains('hide'))};
 $('dPaidCard').onclick=()=>$('cashBtn').click();
@@ -3026,7 +3029,8 @@ function drawDash(){chBanDraw();
   const tPay=S.invoices.filter(r=>r.type==='pay'&&!r.ret&&r.ts>=todayTs).reduce((a,r)=>a+r.amount,0),rtN=a=>S.invoices.filter(r=>r.ret&&r.ts>=a).reduce((x,r)=>x+(+r.amount||0),0);
   $('d_today').textContent=f(tInvs.reduce((a,r)=>a+val(r),0)-rtN(todayTs));
   $('d_todayPaid').textContent=f(tInvs.reduce((a,r)=>a+r.paid,0)+tPay);
-  {const ms0=new Date(t0.getFullYear(),t0.getMonth(),1).getTime();$('d_week').textContent=f(inv.filter(r=>r.ts>=ms0).reduce((a,r)=>a+val(r),0)-rtN(ms0))}
+  {const wk0=wkStart(Date.now());$('d_wk').textContent=f(inv.filter(r=>r.ts>=wk0).reduce((a,r)=>a+val(r),0)-rtN(wk0))}
+   {const ms0=new Date(t0.getFullYear(),t0.getMonth(),1).getTime();$('d_week').textContent=f(inv.filter(r=>r.ts>=ms0).reduce((a,r)=>a+val(r),0)-rtN(ms0))}
   $('d_debt').textContent=f(debtAll());
   try{drawCmp()}catch(e){}try{drawDebtBox()}catch(e){}
   const q=$('hq').value.trim(),wk0=wkBack(hWk),ms1=new Date(t0.getFullYear(),t0.getMonth(),1).getTime(),
@@ -3099,6 +3103,25 @@ function showMonth(ts){const d=new Date(ts),y=d.getFullYear(),mo=d.getMonth(),a=
   const cv=sheet({title:'تقرير شهر '+MN[mo]+' '+y,name:'',sub:'من أول الشهر لآخره',date:stamp(Date.now()),tables,
     sum:[['عدد الفواتير',String(l.filter(r=>r.type==='inv').length)],['إجمالي المبيعات',f(l.reduce((x,r)=>x+val(r),0))],['إجمالي المحصّل',f(l.reduce((x,r)=>x+pd(r),0)),1],...netRows(netOf(a,b),'صافي ربح الشهر'),['نسبة الربح من المبيعات',C.pc+'%'],['إجمالي المديونيات الآن',f(debtAll()),1]]});
   showImg(cv,'تقرير-'+y+'-'+two(mo+1)+'.png','تقرير '+MN[mo]+' '+y,false,'',null)}
+/* ===== تقرير الأسبوع (من السبت للجمعة) بنفس شكل تقرير الشهر ===== */
+const WKD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function showWeek(ts){const a=wkStart(ts),b=addDays(a,7),last=addDays(b,-1);
+  const l=S.invoices.filter(r=>r.ts>=a&&r.ts<b);if(!l.length){$('hTot').textContent='مفيش معاملات في الأسبوع ده';return}
+  const by={},cu={};
+  l.forEach(r=>{const k=dayStart(r.ts),t=by[k]=by[k]||{n:0,s:0,p:0};if(r.type==='inv')t.n++;t.s+=val(r);t.p+=pd(r);const c=cu[r.cname]=cu[r.cname]||{s:0,p:0};c.s+=val(r);c.p+=pd(r)});
+  const dp=k=>{const g=pfAgg(k,dayEnd(k));return f(g.profit)+(g.sales>0?' ('+pctTxt(g.profit,g.sales)+')':'')};
+  const days=[];for(let k=a;k<b&&k<=Date.now();k=dayEnd(k)){const t=by[k]||{n:0,s:0,p:0},d=new Date(k);days.push([WKD[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1),String(t.n),f(t.s),f(t.p),t.n||t.s?dp(k):'0'])}
+  const cp={},cs={};l.forEach(r=>{if(r.type==='inv'){cs[r.cname]=(cs[r.cname]||0)+(+r.sub||0)-invXp(r)-invDisc(r);cp[r.cname]=(cp[r.cname]||0)+(+r.sub||0)-invXp(r)-invDisc(r)-invCostOf(r)}if(r.ret){cs[r.cname]=(cs[r.cname]||0)-(+r.amount||0);cp[r.cname]=(cp[r.cname]||0)-((+r.amount||0)-(+r.cost||0))}});
+  const best=Object.entries(cu).filter(x=>x[1].s>0).sort((x,y)=>y[1].s-x[1].s).slice(0,5).map(([n,v])=>[n,f(v.s),f(v.p),f(rd2(cp[n]||0))+(cs[n]>0?' ('+pctTxt(cp[n]||0,cs[n])+')':'')]);
+  const tables=[{title:'اليوميات',th:['اليوم','فواتير','مبيعات','محصّل','ربح'],w:[.26,.10,.19,.19,.26],rows:days}];
+  if(best.length)tables.push({title:'أعلى العملاء شراءً',th:['العميل','مبيعات','محصّل','ربح'],w:[.30,.20,.20,.30],rows:best});
+  const now=Date.now(),isCur=now>=a&&now<b,pa=addDays(a,-7),pb=isCur?Math.min(pa+(now-a),a):a;
+  const C=cmpAgg(a,b),P=cmpAgg(pa,pb),pv=v=>P.has?v:'—';
+  tables.push({title:isCur?'مقارنة بنفس الفترة من الأسبوع الماضي':'مقارنة بالأسبوع الماضي',th:['البند','هذا الأسبوع','الماضي','التغيير'],w:[.28,.24,.24,.24],rows:[['المبيعات',f(C.s),pv(f(P.s)),P.has?chg(C.s,P.s):'—'],['الربح',f(C.p),pv(f(P.p)),P.has?chg(C.p,P.p):'—'],['صافي الربح',f(C.net),pv(f(P.net)),P.has?chg(C.net,P.net):'—'],['نسبة الربح',C.pc+'%',pv(P.pc+'%'),P.has?((C.pc-P.pc>=0?'▲ ':'▼ ')+Math.abs(Math.round((C.pc-P.pc)*10)/10)+' نقطة'):'—']]});
+  window._baseCv=null;
+  const cv=sheet({title:'تقرير الأسبوع',name:'',sub:'من السبت '+dshort(a)+' إلى الجمعة '+dshort(last),date:stamp(Date.now()),tables,
+    sum:[['عدد الفواتير',String(l.filter(r=>r.type==='inv').length)],['إجمالي المبيعات',f(l.reduce((x,r)=>x+val(r),0))],['إجمالي المحصّل',f(l.reduce((x,r)=>x+pd(r),0)),1],...netRows(netOf(a,b),'صافي ربح الأسبوع'),['نسبة الربح من المبيعات',C.pc+'%'],['إجمالي المديونيات الآن',f(debtAll()),1]]});
+  showImg(cv,'تقرير-أسبوع-'+hYmd(a)+'.png','تقرير الأسبوع',false,'',null)}
 $('dayClose').onclick=()=>showClose(Date.now());
 $('monRep').onclick=()=>showMonth(Date.now());
 $('res').addEventListener('click',e=>{if(e.target===$('res'))$('res').classList.add('hide')});
